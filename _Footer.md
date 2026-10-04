@@ -1,0 +1,1 @@
+This wiki describes chartwright 0.8.4 (master at 34b1871) and was last updated on 2026-10-03. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/chartwright/issues).
