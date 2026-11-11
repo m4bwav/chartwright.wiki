@@ -8,6 +8,7 @@ Using it
 - [Render targets](Render-Targets)
 - [Commands](Commands)
 - [Recipes](Recipes)
+- [Works with](Works-with)
 - [FAQ](FAQ)
 
 The releases

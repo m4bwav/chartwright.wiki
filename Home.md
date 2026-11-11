@@ -75,3 +75,7 @@ With the skill installed you rarely type these yourself. You ask for "a bar char
 - [Issues](https://github.com/m4bwav/chartwright/issues)
 
 The current version is 0.8.4, tagged on 2026-10-03.
+
+## Works with other plugins
+
+everscout, askwright, tokenwright: see [Works with](Works-with) for what each pairing does.
