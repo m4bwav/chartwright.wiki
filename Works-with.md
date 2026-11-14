@@ -29,3 +29,7 @@ chartwright works on its own. These plugins either call it or are called by it. 
 **Example.** After an expensive session, a line chart shows context growing in a steep step at the turn a large file was read, which tells you which habit to fix.
 
 **Use both when** you are tuning a workflow's cost and want to show the result.
+
+## fractalwright
+
+[fractalwright](https://github.com/m4bwav/fractalwright): fractalwright's dimension measurements become log-log box-counting plots through chartwright.
