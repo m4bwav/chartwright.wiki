@@ -3,6 +3,9 @@
 Using it
 
 - [Getting started](Getting-Started)
+- [Install Python](Install-Python)
+- [Install Node.js](Install-Node)
+- [Troubleshooting](Troubleshooting)
 - [How the skills work](How-The-Skills-Work)
 - [How charts are picked and built](How-Charts-Are-Picked-And-Built)
 - [Render targets](Render-Targets)

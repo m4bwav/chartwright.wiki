@@ -1,16 +1,18 @@
+New to this? Python is the only thing you must have; [Install Python](Install-Python) walks through it. Stuck? See [Troubleshooting](Troubleshooting).
+
 chartwright has three parts that travel together: the two skills under `skills/`, the knowledge base under `kb/` and the script `scripts/cw.py`. Each `SKILL.md` finds the other two by going two folders up from itself, so whatever the install route, `kb/` and `scripts/` must end up beside the `skills/` folder that holds the two skills.
 
 ## What it needs
 
-- Python 3. `cw.py` imports only the standard library. It ran the same on Python 3.14.6 and 3.9.25 on Windows 11. Earlier versions, macOS and Linux are not tested. On macOS and Linux the command is usually `python3`.
+- [Python 3](Install-Python). `cw.py` imports only the standard library. It ran the same on Python 3.14.6 and 3.9.25 on Windows 11. Earlier versions, macOS and Linux are not tested. On macOS and Linux the command is usually `python3`.
 - Nothing else for the text targets: Mermaid, the web page targets, QuickChart URLs, PlantUML, D2, Google Sheets requests and the terminal.
-- Optional renderers for pictures and office files, each needed only for its target (see [Render targets](Render-Targets)):
+- Optional renderers for pictures and office files, each needed only for its target (see [Render targets](Render-Targets) and [the renderer packages](Install-Python#optional-the-renderer-packages)):
 
 ```sh
 pip install vl-convert-python matplotlib python-pptx openpyxl python-docx
 ```
 
-`vl-convert-python` turns Vega-Lite into PNG, SVG or PDF without a browser, and the Word target needs it as well as `python-docx`. To turn a Mermaid block into an image, `cw.py` uses `mmdc` when it is installed, and otherwise has `npx` download `@mermaid-js/mermaid-cli@12.0.0`, so it needs Node. Markdown hosts draw Mermaid blocks themselves, so most people never render them.
+`vl-convert-python` turns Vega-Lite into PNG, SVG or PDF without a browser, and the Word target needs it as well as `python-docx`. To turn a Mermaid block into an image, `cw.py` uses `mmdc` when it is installed, and otherwise has `npx` download `@mermaid-js/mermaid-cli@12.0.0`, so it needs [Node](Install-Node). Markdown hosts draw Mermaid blocks themselves, so most people never render them.
 
 ## Claude Code
 
