@@ -1,4 +1,4 @@
-A skill is a set of written instructions the agent loads when a request matches its description. chartwright has two. This page follows each one through a request, from the text of the `SKILL.md` files and their reference files in version 0.8.4. Nothing here is hidden behaviour: you can read the same files in `skills/chartwright/` and `skills/chartwright-curate/`.
+A skill is a set of written instructions the agent loads when a request matches its description. chartwright has two. This page follows each one through a request, from the text of the `SKILL.md` files and their reference files in version 0.8.4. The `SKILL.md` files were compared with 1.7.0 on 2026-12-20 and the changes are folded in below. The reference file `build-and-verify.md` grew a good deal since (lint, the annotation budget, a source line) and was not read again line by line. Nothing here is hidden behaviour: you can read the same files in `skills/chartwright/` and `skills/chartwright-curate/`.
 
 ## Which skill loads
 
@@ -12,7 +12,7 @@ The two descriptions name each other in their "Not for" clauses, so a request go
 
 ## chartwright, step by step
 
-**Step 0, freshness.** The agent reads `evergreen.json` beside the skill. If the skill's research is past its due date (2026-10-13 for 0.8.4), it says so in one line and does your task with what it has. Then, when the evergreen plugin is installed, it refreshes the research in the same session. It never holds up your chart for a refresh unless the chart depends on the stale fact.
+**Step 0, freshness.** The agent reads `evergreen.json` beside the skill. If the skill's research is past its due date (2026-12-21 in `evergreen.json` for 1.7.0), it says so in one line and does your task with what it has. Then, when the evergreen plugin is installed, it refreshes the research in the same session. It never holds up your chart for a refresh unless the chart depends on the stale fact.
 
 **Step 1, what kind of request.**
 
@@ -24,7 +24,7 @@ With no data at all, it says so and offers a labelled sketch.
 
 **Step 2, pick.** The agent reads `kb/INDEX.md`, a one-table summary of all 83 chart types, once per session, and never the whole `kb/charts/` folder. Then it runs:
 
-1. `cw.py data file.csv`, for the kinds of the columns and a guess at the data's shape;
+1. `cw.py data file.csv`, for the kinds of the columns, a guess at the data's shape and warnings about the file (blank strings, mixed types, bad dates, duplicate keys, default-looking values). It fixes those in a cleaning script saved beside the chart;
 2. `cw.py pick --question "<your words>" --shape <shape> --json`, for the top three chart types with reasons and warnings;
 3. `cw.py show <slug> --section when not substitutes` for the top pick. If a "when not to use" line matches your data, it takes the substitute that line names.
 
@@ -34,11 +34,11 @@ It then applies the judgment rules in `kb/rules/selection.md`: the message first
 
 Before building, it compares the target's `tested:` record with your operating system. If the target has never been tested, has no entry for your system, or the output was never opened in the program that reads it, it tells you and asks whether to go on. It does not switch to another target on its own. If you go on and it works (or fails), it offers to record that with `cw.py tested`. See [Render targets](Render-Targets#where-each-target-has-been-tested).
 
-Then `cw.py build`, `cw.py render`, and a look at the image itself: overlapping labels, an empty plot, wrong axis types, dates off by a day. A chart that does not render is not done. The spec or script is saved beside the chart so it can be rebuilt. For colours and marks it follows the `dataviz` skill when that skill is installed, and otherwise the Okabe-Ito palette and the chart file's accessibility notes.
+Then `cw.py build` (with `--source "who, year"` when the source is known), `cw.py render`, and a look at the image itself: overlapping labels, an empty plot, wrong axis types, dates off by a day. A chart that does not render is not done. The spec or script is saved beside the chart so it can be rebuilt. For colours and marks it follows the `dataviz` skill when that skill is installed, and otherwise the Okabe-Ito palette and the chart file's accessibility notes.
 
 If you already run Microsoft's Flint MCP server and want its themes, the skill still picks the chart type, then hands Flint the spec.
 
-**Step 6, report.** One to three lines: the chart type and the rule that chose it, the target, the file or block written, and how it was checked. A request that needed research, a new type or a correction is handed to `chartwright-curate` afterwards. A general preference you state ("never pies") is written to the skill's `LEARNINGS.md`, and a lesson about one chart type goes into that chart's notes with `cw.py note`.
+**Step 6, report.** One to three lines: the chart type and the rule that chose it, the target, the file or block written, and how it was checked. A request that needed research, a new type or a correction is handed to `chartwright-curate` afterwards. When you say a chart does not work, it names what failed before changing the chart type: the question, the data or task shown, the encoding, or the speed. A general preference you state ("never pies") is written to the skill's `LEARNINGS.md`, and a lesson about one chart type goes into that chart's notes with `cw.py note`.
 
 ## chartwright-curate, step by step
 
@@ -57,4 +57,4 @@ Every path ends with `cw.py --strict validate` exiting 0 and `cw.py index`. A ch
 
 ## Evergreen upkeep
 
-Both skills are "evergreen" units. Each carries its research with dates, a changelog, a learnings file and an eval suite. Each is also due for a research refresh on a schedule: `chartwright` about every nine days, `chartwright-curate` every 30 days in 0.8.4. The refresh, test and tune steps come from the separate [evergreen plugin](https://github.com/m4bwav/evergreen-protocol). Without it, the skills still work. They tell you when they are past due, and nothing refreshes them.
+Both skills are "evergreen" units. Each carries its research with dates, a changelog, a learnings file and an eval suite. Each is also due for a research refresh on a schedule: `chartwright` every 3 days and `chartwright-curate` every 14 days in 1.7.0's `evergreen.json` files (nine and 30 days in 0.8.4). The refresh, test and tune steps come from the separate [evergreen plugin](https://github.com/m4bwav/evergreen-protocol). Without it, the skills still work. They tell you when they are past due, and nothing refreshes them.

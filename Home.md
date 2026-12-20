@@ -61,8 +61,9 @@ With the skill installed you rarely type these yourself. You ask for "a bar char
 - [How the skills work](How-The-Skills-Work): what the agent does when each skill loads, step by step, and when it stops to ask.
 - [How charts are picked and built](How-Charts-Are-Picked-And-Built): how `pick` scores chart types, how `data` reads a CSV, and what `build` does with duplicates, titles and errors.
 - [Render targets](Render-Targets): the 16 targets, which charts each one builds, what each needs installed, and where each has been tested.
-- [Commands](Commands): every `cw.py` command and option, exit codes and where each message goes.
-- [Recipes](Recipes): a chart in a Markdown report, PowerPoint, Word, Excel, a web page, a PNG for slides, scripting `pick`.
+- [Commands](Commands): every `cw.py` command and option, `lint` among them, exit codes and where each message goes.
+- [Recipes](Recipes): a chart in a Markdown report, PowerPoint, Word, Excel, a web page, a PNG for slides, a source line and a forecast, a log axis, checking a chart with `lint`, scripting `pick`.
+- [Gallery](Gallery): all 83 chart types, each with a picture, what it is for, the command that made it, its formula and notes.
 - [Versions and upgrading](Versions-and-Upgrading): every release and how to update each kind of install.
 - [FAQ](FAQ): privacy, missing renderers, odd messages and install errors.
 - [Development](Development): the tests, the knowledge base's schema and checks, the evals and how a release is made.
@@ -74,7 +75,7 @@ With the skill installed you rarely type these yourself. You ask for "a bar char
 - [The chart index](https://github.com/m4bwav/chartwright/blob/master/kb/INDEX.md)
 - [Issues](https://github.com/m4bwav/chartwright/issues)
 
-The current version is 0.8.4, tagged on 2026-10-03.
+The current version is 1.7.0, tagged on 2026-12-20. The gallery's sources are on the `chart-gallery` branch until it is merged.
 
 ## Works with other plugins
 

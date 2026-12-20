@@ -1,11 +1,22 @@
-chartwright's version is the `version` in `.claude-plugin/plugin.json`. Each version has a git tag (`v0.8.4`), and from 0.3.0 on most have a GitHub Release. The skills and the knowledge base keep their own detailed changelogs in `skills/*/CHANGELOG.md`; the root [CHANGELOG](https://github.com/m4bwav/chartwright/blob/master/CHANGELOG.md) has a paragraph per version.
+chartwright's version is the `version` in `.claude-plugin/plugin.json`. Each version has a git tag (`v1.7.0`), and from 0.3.0 on most have a GitHub Release. The skills and the knowledge base keep their own detailed changelogs in `skills/*/CHANGELOG.md`; the root [CHANGELOG](https://github.com/m4bwav/chartwright/blob/master/CHANGELOG.md) has a paragraph per version.
 
 ## Every version
 
-Dates are the tag dates. The changelog lists no change that breaks an earlier command line.
+Dates are the tag dates up to 0.8.4 and the changelog's dates from 0.8.5 on. The changelog lists no change that breaks an earlier command line.
 
 | Version | Date | What changed for users |
 |---|---|---|
+| 1.7.0 | 2026-12-20 | `build --log-y` for a log y axis that names itself, and `--partial-from` to dash an unfinished last period. |
+| 1.6.0 | 2026-12-05 | The skill's check step limits callouts to two per panel, placed so they do not collide. |
+| 1.5.1 | 2026-11-29 | A `directory/` copy of the skills and knowledge base for the Claude plugin directory. Nothing changes for other installs. |
+| 1.5.0 | 2026-11-21 | Ten more `lint` warnings; `lint` takes several specs or `--dashboard` and checks colours and chart types across panels; `data` reports blank strings, mixed types, bad dates, duplicate keys and default-looking values. |
+| 1.4.0 | 2026-11-20 | Nine more `lint` warnings; `pick` cautions `precision-on-area` and `map-not-needed`; `build --source`, `--forecast-from` and `--highlight-latest`. Bars with unordered labels are sorted by value. |
+| 1.3.0 | 2026-11-19 | `lint` warns on low-contrast marks, heavy fills and rainbow colour scales. |
+| 1.2.0 | 2026-11-19 | `cw.py lint`: fails on bars or areas that do not start at zero, dates on an evenly spaced axis and a squared size scale, with a dozen style warnings. |
+| 1.1.0 | 2026-11-17 | Three additions to the knowledge base from book notes, marked unverified. |
+| 1.0.0 | 2026-11-09 | First stable release. No change in behaviour from 0.8.6; a breaking change now needs 2.0. |
+| 0.8.6 | 2026-10-17 | Knowledge corrections: Mermaid's treemap and venn do not need Mermaid 12, so they stay in Markdown on GitHub and Obsidian; a colour-keyed dual axis is allowed when absolute levels matter. |
+| 0.8.5 | 2026-10-05 | A root `plugin.json` so GitHub Copilot CLI and the awesome-copilot marketplace find the plugin. |
 | 0.8.4 | 2026-10-03 | Rendering Mermaid through `npx` now runs `@mermaid-js/mermaid-cli@12.0.0` instead of whatever version npm served that day. README Privacy section. `plugin.json` links the wiki, issues and privacy notes for the Claude directory. |
 | 0.8.3 | 2026-10-03 | Research refresh of the `chartwright` skill. The skill mentions Microsoft's Flint as an optional back end for people who already run it. No library changes affect charts. |
 | 0.8.2 | 2026-09-26 | Both skill descriptions rewritten so agents can tell them apart, and shortened under the 1,024-character limit Copilot enforces. Trigger evals for `claude plugin eval`. |
@@ -20,7 +31,7 @@ Dates are the tag dates. The changelog lists no change that breaks an earlier co
 | 0.1.1 | 2026-09-18 | `--agg`; the chooser matches chart names as whole words. No Release page. |
 | 0.1.0 | 2026-09-18 | First version: both skills, the knowledge base, five targets and `cw.py`. No Release page. |
 
-The 0.1.0 changelog entry is dated 2026-09-17, the day the work started; its tag is from the 18th. The 0.8.4 changelog entry says 2026-10-04, the date in UTC; the tag and commit are from the evening of 2026-10-03 in US Central time.
+The 0.1.0 changelog entry is dated 2026-09-17, the day the work started; its tag is from the 18th. The 0.8.4 changelog entry says 2026-10-04, the date in UTC; the tag and commit are from the evening of 2026-10-03 in US Central time. For the same reason a Release page from 0.8.5 on can show the day after the date here. Every version from 0.8.5 to 1.7.0 has a tag and a Release page. The gallery, the `dot-plot` slug in the Vega-Lite builder and three corrected recipes are 1.7.1 in the changelog on the `chart-gallery` branch, with no tag yet.
 
 ## Updating
 
@@ -28,7 +39,7 @@ How you update depends on how you installed.
 
 ### Claude Code plugin
 
-Refresh the marketplace, then update the plugin, and restart Claude Code. This went from 0.8.3 to 0.8.4 with Claude Code 2.1.281 on 2026-10-03:
+Refresh the marketplace, then update the plugin, and restart Claude Code. This went from 0.8.3 to 0.8.4 with Claude Code 2.1.281 on 2026-10-03, and was not run again for later versions:
 
 <!-- outputs: skip (run by hand, not by the verify script) -->
 ```console

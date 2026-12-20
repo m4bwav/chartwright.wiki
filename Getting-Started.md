@@ -4,7 +4,7 @@ chartwright has three parts that travel together: the two skills under `skills/`
 
 ## What it needs
 
-- [Python 3](Install-Python). `cw.py` imports only the standard library. It ran the same on Python 3.14.6 and 3.9.25 on Windows 11. Earlier versions, macOS and Linux are not tested. On macOS and Linux the command is usually `python3`.
+- [Python 3](Install-Python). `cw.py` imports only the standard library. On Windows 11 it ran the same on Python 3.14.6 and 3.9.25 (version 0.8.4). On Linux it ran on Python 3.13.18 (version 1.7.0, the run behind this wiki's transcripts). Earlier Pythons and macOS are not tested. On macOS and Linux the command is usually `python3`.
 - Nothing else for the text targets: Mermaid, the web page targets, QuickChart URLs, PlantUML, D2, Google Sheets requests and the terminal.
 - Optional renderers for pictures and office files, each needed only for its target (see [Render targets](Render-Targets) and [the renderer packages](Install-Python#optional-the-renderer-packages)):
 
@@ -58,7 +58,7 @@ chartwright has been submitted to the Claude plugin directory. Once it is listed
 Copy `skills/`, `kb/` and `scripts/` into the folder that holds your agent's `skills` folder. For a project in GitHub Copilot that folder is `.github`, so the skills land in `.github/skills/` and the knowledge base in `.github/kb/`:
 
 ```console
-$ git -c advice.detachedHead=false clone -q --depth 1 --branch v0.8.4 https://github.com/m4bwav/chartwright.git chartwright-src
+$ git -c advice.detachedHead=false clone -q --depth 1 --branch v1.7.0 https://github.com/m4bwav/chartwright.git chartwright-src
 $ mkdir -p project/.github
 $ cp -r chartwright-src/skills chartwright-src/kb chartwright-src/scripts project/.github/
 $ ls project/.github
@@ -78,6 +78,7 @@ The same rule works for any agent that reads `<folder>/skills/<name>/SKILL.md`: 
 
 GitHub CLI 2.90 and later have `gh skill`, still in preview. It installs the two skill folders and nothing else:
 
+<!-- outputs: skip (ran on 2026-10-03 with gh 2.100.0 against 0.8.4; the machine of the 2026-12-20 run has a gh without the skill command) -->
 ```console
 $ mkdir -p project/.github
 $ gh skill install m4bwav/chartwright --all --dir project/.github/skills
@@ -91,12 +92,13 @@ Using ref v0.8.4 (34b18715)
 
 The tree it prints after that is cut here. Afterwards `project/.github` holds only `skills`:
 
+<!-- outputs: skip (ran on 2026-10-03 with gh 2.100.0 against 0.8.4; the machine of the 2026-12-20 run has a gh without the skill command) -->
 ```console
 $ ls project/.github
 skills
 ```
 
-So copy `kb/` and `scripts/` from the same tag into `project/.github` as in the section above, or the skill has no `cw.py` to run. `gh skill` picks the latest tag (here v0.8.4). This ran with gh 2.100.0. The `--agent` and `--scope` forms were not tested.
+So copy `kb/` and `scripts/` from the same tag into `project/.github` as in the section above, or the skill has no `cw.py` to run. `gh skill` picks the latest tag (v0.8.4 at the time). This ran with gh 2.100.0 on 2026-10-03 and was not run again. The `--agent` and `--scope` forms were not tested.
 
 ## Check the install
 
@@ -105,8 +107,8 @@ So copy `kb/` and `scripts/` from the same tag into `project/.github` as in the 
 ```console
 $ python scripts/cw.py doctor
 {
- "python": "3.14.6",
- "platform": "win32",
+ "python": "3.13.18",
+ "platform": "linux",
  "plugin_root": "<work>",
  "vl_convert": "1.9.0",
  "matplotlib": "3.11.2",
@@ -115,16 +117,17 @@ $ python scripts/cw.py doctor
  "pptx": "1.0.2",
  "openpyxl": "3.1.5",
  "mmdc": null,
- "node": "D:\\Tools\\node\\node.EXE",
- "npx": "D:\\Tools\\node\\npx.CMD",
+ "node": "/opt/node22/bin/node",
+ "npx": "/opt/node22/bin/npx",
  "kb_charts": 83,
  "kb_targets": 16,
  "advice": []
 }
 ```
 
-`<work>` stands for the folder that holds `scripts/`. On a Python with no renderers installed (3.9.25 here), the last lines read:
+`<work>` stands for the folder that holds `scripts/`. On a Python with no renderers installed (3.9.25 on the 0.8.4 run), the last lines read:
 
+<!-- outputs: skip (from the Python 3.9 run of 2026-10-03) -->
 ```text
  "advice": [
   "pip install vl-convert-python  (Vega-Lite -> PNG/SVG without a browser)",

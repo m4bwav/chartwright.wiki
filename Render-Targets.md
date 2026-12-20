@@ -82,7 +82,7 @@ table                  table              What are the exact values, across seve
 
 ## Where each target has been tested
 
-chartwright was built and tested on one Windows PC. Each target file records where its build and render were proven, in a `tested:` list. In 0.8.4 every record is from Windows on 2026-09-18:
+chartwright was built and tested on one Windows PC. Each target file records where its build and render were proven, in a `tested:` list. In 1.7.0 every record is still from Windows on 2026-09-18:
 
 | Target | Record |
 |---|---|
@@ -100,7 +100,7 @@ chartwright was built and tested on one Windows PC. Each target file records whe
 
 Untested means unproven, not broken. The `chartwright` skill tells you when a target is untested on your system and asks before it goes on. If it works for you, it can record the result with `cw.py tested` (see [Commands](Commands#authoring-commands)), and a pull request with that change helps the next person. Failures are recorded the same way.
 
-The runs behind this wiki (2026-10-03, Windows 11, Python 3.14.6) also rendered vega-lite to SVG and PNG, matplotlib to PNG, and wrote `pptx`, `xlsx` and `docx` files. None were opened in their programs.
+The runs behind this wiki (2026-10-03, Windows 11, Python 3.14.6) also rendered vega-lite to SVG and PNG, matplotlib to PNG, and wrote `pptx`, `xlsx` and `docx` files. None were opened in their programs. The run of 2026-12-20 did the same on Linux with Python 3.13.18, and drew the [Gallery](Gallery)'s 83 pictures there: 37 through vl-convert 1.9.0 and 46 through matplotlib 3.11.2. Those Linux results are not in the `tested:` records.
 
 ## Which targets reach the network
 

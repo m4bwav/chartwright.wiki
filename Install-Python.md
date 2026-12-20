@@ -50,6 +50,7 @@ Use `python3` where this wiki writes `python`. Other distributions: not tested; 
 python --version
 ```
 
+<!-- outputs: skip (run by hand on 2026-12-06, not by the verify script) -->
 ```text
 Python 3.14.6
 ```

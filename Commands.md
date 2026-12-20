@@ -1,4 +1,4 @@
-`cw.py` is the script both skills run. It lives at `scripts/cw.py`, imports only the Python standard library, and has launchers beside it: `cw.ps1` for PowerShell and `cw.sh` for a POSIX shell. Every transcript here ran from a fresh clone of version 0.8.4 on 2026-10-03, on Windows 11 with Python 3.14.6. They ran again with 3.9.25, which has no renderers installed. Where the two differ, the page says so.
+`cw.py` is the script both skills run. It lives at `scripts/cw.py`, imports only the Python standard library, and has launchers beside it: `cw.ps1` for PowerShell and `cw.sh` for a POSIX shell. Every transcript here ran from a fresh clone on 2026-12-20, on Linux with Python 3.13.18. The clone was version 1.7.0 with the gallery branch on top (1.7.1 in its `plugin.json`). The page was first written from Windows 11 runs of 0.8.4 on 2026-10-03, with Python 3.14.6 and again with 3.9.25, which had no renderers. Two blocks under [render](#render) still come from that 3.9 run and say so.
 
 ## Usage
 
@@ -20,6 +20,7 @@ python scripts/cw.py [--strict] [--json] COMMAND [options]
 | `new-chart SLUG` | Writes a chart file to fill in. |
 | `new-target SLUG` | Writes a target file to fill in. |
 | `note SLUG "text"` | Appends a dated note to a chart or target file. |
+| `lint SPEC ...` | Checks Vega-Lite specs for charts that misstate their data, with style warnings. |
 | `tested SLUG` | Records a platform test for a target. |
 | `doctor` | Reports which renderers this machine has. |
 | `targets` | Lists the render targets with their test status. |
@@ -37,13 +38,13 @@ Running it with no command:
 ```console
 $ python scripts/cw.py
 usage: cw.py [-h] [--strict] [--json]
-             {index,validate,list,show,pick,data,build,render,new-chart,new-target,note,doctor,targets,tested} ...
+             {index,validate,list,show,pick,data,build,render,new-chart,new-target,note,doctor,lint,targets,tested} ...
 cw.py: error: the following arguments are required: cmd
 $ echo $?
 2
 ```
 
-Python 3.9 wraps the usage line one word earlier, putting the `...` on a line of its own.
+On 0.8.4, Python 3.9 wrapped the usage line one word earlier, putting the `...` on a line of its own. That was not run again.
 
 ## data
 
@@ -74,11 +75,51 @@ $ python scripts/cw.py data prices.csv
    "max": 115.0
   }
  ],
- "shape_guess": "time,q"
+ "shape_guess": "time,q",
+ "warnings": []
 }
 ```
 
 How each kind is decided is on [How charts are picked and built](How-Charts-Are-Picked-And-Built#reading-a-csv-data).
+
+Since 1.5.0 `data` also reports problems in the file under `warnings`: cells that hold only spaces, dates that do not parse, text in a number column, one value repeated so often that it looks like a default, empty cells, and rows that repeat the same key. The list is empty for a clean file. `tests/fixtures/dirty.csv` in the repository has most of them, and the end of its report reads:
+
+```console
+$ python scripts/cw.py data tests/fixtures/dirty.csv | tail -28
+ "warnings": [
+  {
+   "code": "bad-dates",
+   "column": "date",
+   "message": "1 values in date column 'date' do not parse as dates (rows 6): fix them before charting"
+  },
+  {
+   "code": "blank-strings",
+   "column": "region",
+   "message": "1 cells in 'region' hold only spaces: treat them as missing, not as a value"
+  },
+  {
+   "code": "mixed-types",
+   "column": "sales",
+   "message": "'sales' is mostly numbers but 1 values are text (rows 5): a builder reads it as categories"
+  },
+  {
+   "code": "fallback-value",
+   "column": "score",
+   "message": "64% of 'score' is exactly 0: check it is a real value and not a default for missing data (Cairo 2019 ch. 3; 30% is reader-set)"
+  },
+  {
+   "code": "duplicate-keys",
+   "column": "date,region,sales",
+   "message": "1 rows repeat the same date, region, sales (rows 4): cw.py build sums them, which double-counts true duplicates; dedupe by key first or pass --agg"
+  }
+ ]
+}
+$ python scripts/cw.py --strict data tests/fixtures/dirty.csv > /dev/null
+$ echo $?
+1
+```
+
+With `--strict`, `data` exits 1 when the file has bad dates or duplicate keys.
 
 ## pick
 
@@ -133,7 +174,19 @@ $ python scripts/cw.py pick --question "how to show signup drop-off" --top 1 --j
 }
 ```
 
-That pick shows why the skill reads the chart entry before building: the question was about a funnel, and with no `--shape` the flow charts tie with it on goal words. The scoring is on [How charts are picked and built](How-Charts-Are-Picked-And-Built#choosing-a-chart-pick).
+Since 1.4.0 a pick can carry a caution. A question about how much, or which ranks first, gets `precision-on-area` on charts that encode by area or shade, and a question with no place in it gets `map-not-needed` on maps:
+
+```console
+$ python scripts/cw.py pick --question "which state has the most sales" --shape geo,q --top 2
+1. bubble-map (6.75): Bubble map - How much of something is at each place?
+   why: goals: most; secondary family; shape geo,q
+   warn: precision-on-area: the question asks how much or which ranks, which area and shade answer poorly; use a sorted bar or dot plot (a small locator map at most) (Cairo 2013 ch. 2, 6)
+2. choropleth (6.75): Choropleth map - How does a rate or ratio vary across regions?
+   why: goals: state; secondary family; shape geo,q
+   warn: precision-on-area: the question asks how much or which ranks, which area and shade answer poorly; use a sorted bar or dot plot (a small locator map at most) (Cairo 2013 ch. 2, 6)
+```
+
+The JSON pick above shows why the skill reads the chart entry before building: the question was about a funnel, and with no `--shape` the flow charts tie with it on goal words. The scoring is on [How charts are picked and built](How-Charts-Are-Picked-And-Built#choosing-a-chart-pick).
 
 ## show
 
@@ -197,6 +250,11 @@ $ python scripts/cw.py list | wc -l
 | `--png FILE` | For `matplotlib`, `pptx`, `xlsx` and `docx`: the file the generated script will write. |
 | `--html` | Wrap a web spec in a standalone page (vega-lite, plotly, chartjs, echarts, observable-plot). |
 | `--agg sum\|mean\|none` | How repeated x values within a series combine. The default is `sum`. |
+| `--source "X, year"` | Vega-Lite and docx: a `Source: X, year` line under the title, inside the image. |
+| `--highlight-latest` | Vega-Lite line and step charts: a dot and a label on the newest point only. |
+| `--forecast-from X` | Vega-Lite line and step charts: the x value where a forecast starts. The line is dashed from there, with an actual and forecast key. |
+| `--partial-from X` | Vega-Lite line and step charts: the x value where an unfinished period starts. It is dashed, with a complete and partial key. |
+| `--log-y` | Vega-Lite line, step and scatter charts: a log y axis, named as one in the axis title. |
 | `--flag F ...` | `namedSeries` (Mermaid 11.16+ series names), `showData` (Mermaid pie values), `dataByUrl` (Vega-Lite reads the CSV by its file name instead of holding the values), `container` (Vega-Lite fills the width of its container instead of 600 pixels). |
 
 To standard output:
@@ -214,7 +272,7 @@ wrote chart.vl.json (885 chars)
 $ python scripts/cw.py render --target vega-lite --in chart.vl.json --out chart.svg
 wrote chart.svg (9909 bytes)
 $ python scripts/cw.py render --target vega-lite --in chart.vl.json --out chart.png
-wrote chart.png (92406 bytes)
+wrote chart.png (92446 bytes)
 ```
 
 As a page that loads Vega from a CDN:
@@ -227,8 +285,44 @@ $ head -c 300 chart.html
 <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
-<style>body{font-family:s
+<style>body{font-family:syste
 ```
+
+A line with its source and its latest value marked, and the same line with a forecast. Both pass `lint` (below) with nothing to report. On any other target the three options are ignored with a note:
+
+```console
+$ python scripts/cw.py build --chart line --target vega-lite --data prices.csv --x date --y price --title "Prices rose 12% in the first half" --source "Shop ledger, 2026" --highlight-latest --out line.vl.json
+wrote line.vl.json (2048 chars)
+$ python scripts/cw.py lint line.vl.json
+lint: no findings
+$ python scripts/cw.py build --chart line --target vega-lite --data prices.csv --x date --y price --title "Prices are forecast to ease after April" --source "Shop ledger, 2026" --forecast-from 2026-05-01 --out forecast.vl.json
+wrote forecast.vl.json (1367 chars)
+$ python scripts/cw.py lint forecast.vl.json
+lint: no findings
+$ python scripts/cw.py build --chart bar --target mermaid --data prices.csv --x date --y price --source "Shop ledger, 2026" | grep "^note"
+note: --source, --forecast-from and --highlight-latest apply to vega-lite and docx; add them by hand for other targets
+```
+
+A log axis and an unfinished last year, from a `works.csv` with a `year` and a `works` column:
+
+```console
+$ python scripts/cw.py build --chart line --target vega-lite --data works.csv --x year --y works --title "Works doubled every year; 2026 is not over" --source "Library catalogue, October 2026" --log-y --partial-from 2026 --out works.vl.json
+wrote works.vl.json (1533 chars)
+$ python scripts/cw.py lint works.vl.json
+lint: no findings
+$ python scripts/cw.py render --target vega-lite --in works.vl.json --out works.svg > /dev/null
+$ echo $?
+0
+```
+
+Since 1.7.1 the Vega-Lite builder takes the dot plot by its knowledge base slug, `dot-plot`, as well as `dot`:
+
+```console
+$ python scripts/cw.py build --chart dot-plot --target vega-lite --data regions.csv --x region --y sales --out dot.vl.json
+wrote dot.vl.json (509 chars)
+```
+
+A command for every chart type, with the picture it makes, is in the [Gallery](Gallery).
 
 ## render
 
@@ -250,11 +344,12 @@ A script target:
 $ python scripts/cw.py build --chart bar --target matplotlib --data regions.csv --x region --y sales --out chart.py --png chart.png
 wrote chart.py (408 chars)
 $ python scripts/cw.py render --target matplotlib --in chart.py --out chart.png
-wrote chart.png (19416 bytes)
+wrote chart.png (22723 bytes)
 ```
 
-Without the renderer, here on the Python 3.9 run, the script's own error comes back and no file is written:
+Without the renderer, as on the Python 3.9 run of 0.8.4 on Windows, the script's own error comes back and no file is written:
 
+<!-- outputs: skip (from the Python 3.9 run of 2026-10-03 on Windows, which had no renderers; not repeated on 2026-12-20) -->
 ```console
 $ python scripts/cw.py render --target matplotlib --in chart.py --out chart.png
 Traceback (most recent call last):
@@ -265,6 +360,7 @@ ModuleNotFoundError: No module named 'matplotlib'
 
 and for Vega-Lite:
 
+<!-- outputs: skip (from the Python 3.9 run of 2026-10-03 on Windows, which had no renderers; not repeated on 2026-12-20) -->
 ```console
 $ python scripts/cw.py render --target vega-lite --in chart.vl.json --out chart.png
 vl_convert missing: pip install vl-convert-python
@@ -277,6 +373,38 @@ $ python scripts/cw.py render --target vega-lite --in chart.vl.json --out chart.
 vega-lite renders svg, png, pdf, html
 ```
 
+## lint
+
+```sh
+python scripts/cw.py lint SPEC.vl.json [SPEC ...] [--dashboard]
+```
+
+`lint` reads Vega-Lite specs, the ones `build` writes or your own, and reports two levels. A `fail` means the chart misstates the data: bars or areas that do not start at zero (`lie-factor`), dates on an axis that spaces them evenly (`uneven-time`), or a size scale that squares the value (`area-scale`). A `warn` is a style rule or a threshold from a book, such as unsorted bars, a legend for one series, a rainbow colour scale, a log axis that is not named as one, or no source line in the image. Without `--strict` the exit code is 0 either way; with it, a `fail` exits 1 and a `warn` does not.
+
+Here `truncated.vl.json` is a three-bar chart of the regional sales with its y axis set to run from 100 to 240:
+
+```console
+$ python scripts/cw.py lint tests/fixtures/lint/good-bar-sorted.vl.json
+lint: no findings
+$ python scripts/cw.py lint tests/fixtures/lint/bad-unsorted-bars.vl.json
+warn: unsorted-bars: 12 categories of 'region' in default (alphabetical) order: sort by the value the message is about, e.g. "sort": "-x" (Knaflic et al. 2024 ch. 5; the 5-category threshold is reader-set)
+$ echo $?
+0
+$ python scripts/cw.py lint truncated.vl.json
+fail: lie-factor: bar lengths on 'sales' do not start at zero: lie factor 4.33 (keep 0.95-1.05; set scale.zero true)
+warn: small-data: 3 numbers: a sorted table may read better unless the question is a trend or shape (reader-set threshold)
+warn: source-in-image: no source line in the image: add 'Source: X, year' as subtitle or footer (cw.py build --source), since charts are shared without their page (Engebretsen and Kennedy 2020 ch. 11)
+$ echo $?
+0
+$ python scripts/cw.py --strict lint truncated.vl.json > /dev/null
+$ echo $?
+1
+$ python scripts/cw.py lint tests/fixtures/lint/good-bar-sorted.vl.json tests/fixtures/lint/good-line-monthly.vl.json
+lint: no findings
+```
+
+Several specs are checked together, which adds checks across them: one colour meaning two things, one thing in two colours, and mixed chart types. `--dashboard` does the same for the panels of one concatenated spec. Neither was run with a failing case for this page.
+
 ## Authoring commands
 
 These change the knowledge base in place, in the `kb/` folder beside the script, whatever folder you run them from. In a Claude Code install that is the plugin's cached copy, which an update replaces, so make such changes in a clone. Afterwards, run `validate` and `index`.
@@ -285,26 +413,26 @@ These change the knowledge base in place, in the `kb/` folder beside the script,
 
 ```console
 $ python scripts/cw.py note pie "fine for two slices when the question is majority"
-noted in pie.md: - 2026-10-03: fine for two slices when the question is majority
+noted in pie.md: - 2026-12-20: fine for two slices when the question is majority
 $ tail -2 kb/charts/pie.md
 - 2026-09-18: Sort slices largest first, starting at 12 o'clock.
-- 2026-10-03: fine for two slices when the question is majority
+- 2026-12-20: fine for two slices when the question is majority
 ```
 
 `tested` adds an entry to a target's `tested:` list (replacing `untested`) and a dated note:
 
 ```console
 $ python scripts/cw.py tested d2 --platform Linux "d2 0.7 rendered an SVG of a five-node network"
-recorded in d2.md: Linux 2026-10-03: d2 0.7 rendered an SVG of a five-node network; run cw.py index
+recorded in d2.md: Linux 2026-12-20: d2 0.7 rendered an SVG of a five-node network; run cw.py index
 ```
 
-`new-chart SLUG --name N --family F [--shapes S ...] [--force]` writes a chart file with TODOs to fill in. The family must be one of the 13 listed on [How charts are picked and built](How-Charts-Are-Picked-And-Built#choosing-a-chart-pick). It refuses a slug that exists unless `--force` is given, and `validate --strict` fails until the TODOs are gone. Paths print with the platform's separator; this run was on Windows:
+`new-chart SLUG --name N --family F [--shapes S ...] [--force]` writes a chart file with TODOs to fill in. The family must be one of the 13 listed on [How charts are picked and built](How-Charts-Are-Picked-And-Built#choosing-a-chart-pick). It refuses a slug that exists unless `--force` is given, and `validate --strict` fails until the TODOs are gone. Paths print with the platform's separator; this run was on Linux:
 
 ```console
 $ python scripts/cw.py new-chart horizon --name "Horizon chart" --family change-over-time --shapes time,q*n
-<work>\kb\charts\horizon.md exists (use --force)
+<work>/kb/charts/horizon.md exists (use --force)
 $ python scripts/cw.py new-chart spiral --name "Spiral plot" --family change-over-time --shapes time,q
-wrote <work>\kb\charts\spiral.md; fill the TODOs, then cw.py validate && cw.py index
+wrote <work>/kb/charts/spiral.md; fill the TODOs, then cw.py validate && cw.py index
 $ python scripts/cw.py --strict validate
 1 problem(s):
   - spiral.md: contains TODO
@@ -314,15 +442,13 @@ $ python scripts/cw.py index
 indexed 84 charts, 16 targets -> kb/index.json, kb/INDEX.md
 ```
 
-`new-target SLUG --name N --kind markdown|web|image|office|terminal [--force]` writes a target file. Every chart file then needs a support line for it, and the new file needs a `tested:` line, which the stub leaves out:
+`new-target SLUG --name N --kind markdown|web|image|office|terminal [--force]` writes a target file. Every chart file then needs a support line for it, 83 of them here, and the new file needs a `tested:` line, which the stub leaves out:
 
 ```console
 $ python scripts/cw.py new-target svgsketch --name "Hand-drawn SVG" --kind image
-wrote <work>\kb\targets\svgsketch.md
-$ python scripts/cw.py validate | head -3
-84 problem(s):
-  - adjacency-matrix.md: no support entry for target 'svgsketch'
-  - alluvial.md: no support entry for target 'svgsketch'
+wrote <work>/kb/targets/svgsketch.md
+$ python scripts/cw.py validate | grep -c "no support entry for target 'svgsketch'"
+83
 $ python scripts/cw.py validate | tail -1
   - svgsketch.md: missing frontmatter 'tested'
 ```

@@ -37,6 +37,7 @@ node --version
 npm --version
 ```
 
+<!-- outputs: skip (run by hand on 2026-12-06, not by the verify script) -->
 ```text
 v24.18.0
 11.16.0

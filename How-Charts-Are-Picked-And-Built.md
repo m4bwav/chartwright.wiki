@@ -1,4 +1,4 @@
-This page describes what `cw.py` does with your data and your question, read from the source of version 0.8.4 and shown with real runs. The commands themselves, with every option, are on [Commands](Commands).
+This page describes what `cw.py` does with your data and your question, read from the source of version 0.8.4 and shown with real runs. It was checked against 1.7.0 on 2026-12-20: the scoring is unchanged, `data` gained a `warnings` list and `pick` gained two cautions. The commands themselves, with every option, are on [Commands](Commands).
 
 ## Where it looks for things
 
@@ -58,11 +58,12 @@ $ python scripts/cw.py data mixed.csv
    ]
   }
  ],
- "shape_guess": "time,q,n"
+ "shape_guess": "time,q,n",
+ "warnings": []
 }
 ```
 
-`data` always prints JSON, with or without `--json`.
+`data` always prints JSON, with or without `--json`. Since 1.5.0 it ends with `warnings`, empty for a clean file. It lists cells that hold only spaces, dates that do not parse, text in a number column, a value repeated so often that it looks like a default, empty cells and rows that repeat a key. An example is on [Commands](Commands#data).
 
 ## Choosing a chart: `pick`
 
@@ -96,6 +97,8 @@ $ python scripts/cw.py pick --question "a sankey of where visitors go"
 3. choropleth (2.25): Choropleth map - How does a rate or ratio vary across regions?
    why: goals: where
 ```
+
+Since 1.4.0 a pick can also carry a caution that does not change the score: `precision-on-area` when the question asks how much or which ranks first and the chart encodes by area or shade, and `map-not-needed` on a map when the question names no place ([Commands](Commands#pick) has a run).
 
 The limits and the target turn into warnings, and lower the score:
 
