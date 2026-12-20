@@ -75,7 +75,7 @@ With the skill installed you rarely type these yourself. You ask for "a bar char
 - [The chart index](https://github.com/m4bwav/chartwright/blob/master/kb/INDEX.md)
 - [Issues](https://github.com/m4bwav/chartwright/issues)
 
-The current version is 1.7.0, tagged on 2026-12-20. The gallery's sources are on the `chart-gallery` branch until it is merged.
+The current version is 1.7.1, merged on 2026-12-20. It adds the gallery's sources and has no tag yet; the newest tag is v1.7.0, from the same day.
 
 ## Works with other plugins
 

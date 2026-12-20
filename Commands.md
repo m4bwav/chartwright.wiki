@@ -1,4 +1,4 @@
-`cw.py` is the script both skills run. It lives at `scripts/cw.py`, imports only the Python standard library, and has launchers beside it: `cw.ps1` for PowerShell and `cw.sh` for a POSIX shell. Every transcript here ran from a fresh clone on 2026-12-20, on Linux with Python 3.13.18. The clone was version 1.7.0 with the gallery branch on top (1.7.1 in its `plugin.json`). The page was first written from Windows 11 runs of 0.8.4 on 2026-10-03, with Python 3.14.6 and again with 3.9.25, which had no renderers. Two blocks under [render](#render) still come from that 3.9 run and say so.
+`cw.py` is the script both skills run. It lives at `scripts/cw.py`, imports only the Python standard library, and has launchers beside it: `cw.ps1` for PowerShell and `cw.sh` for a POSIX shell. Every transcript here ran from a fresh clone on 2026-12-20, on Linux with Python 3.13.18. The clone was version 1.7.1, from the branch that was merged the same day. The page was first written from Windows 11 runs of 0.8.4 on 2026-10-03, with Python 3.14.6 and again with 3.9.25, which had no renderers. Two blocks under [render](#render) still come from that 3.9 run and say so.
 
 ## Usage
 

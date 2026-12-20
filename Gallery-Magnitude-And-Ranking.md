@@ -1,6 +1,6 @@
-Magnitude and ranking: how big each thing is, and which is biggest. One part of the [Gallery](Gallery); the others are in the sidebar. Each command runs from the root of a clone of the repository with `vl-convert-python` or `matplotlib` installed ([Install Python](Install-Python#optional-the-renderer-packages)). All the data is invented. Until the `chart-gallery` branch is merged, clone that branch: `git clone --branch chart-gallery https://github.com/m4bwav/chartwright`.
+Magnitude and ranking: how big each thing is, and which is biggest. One part of the [Gallery](Gallery); the others are in the sidebar. Each command runs from the root of a clone of the repository with `vl-convert-python` or `matplotlib` installed ([Install Python](Install-Python#optional-the-renderer-packages)). All the data is invented.
 
-## [Bar chart](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/bar.md)
+## [Bar chart](https://github.com/m4bwav/chartwright/blob/master/kb/charts/bar.md)
 
 How big is each category, and which is largest? Excels at: precise comparison of amounts, because length from a shared zero baseline is read almost as accurately as position (Cleveland and McGill 1984). The picture: cups sold per drink in one week, longest bar first.
 
@@ -15,7 +15,7 @@ python scripts/cw.py render --target vega-lite --in bar.vl.json --out bar.png --
 
 **Notes.** Family: magnitude. Not for: values over continuous time: a `line` shows shape; a bar per period is fine only for a handful of discrete totals (`column`). Instead: few categories in time order: `column`. Evidence: high. Reads well up to one series and about 30 categories. Native in mermaid, vega-lite, plotly, chartjs, matplotlib, terminal, echarts, pptx, quickchart, xlsx, gsheets, observable-plot, plantuml.
 
-## [Lollipop chart](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/lollipop.md)
+## [Lollipop chart](https://github.com/m4bwav/chartwright/blob/master/kb/charts/lollipop.md)
 
 How do many categories rank, shown with less ink than bars? Excels at: ranking many items compactly while keeping a visual link between label and value. The picture: average commute in minutes for ten towns, a thin stem and a dot each.
 
@@ -30,7 +30,7 @@ python scripts/cw.py render --target vega-lite --in lollipop.vl.json --out lolli
 
 **Notes.** Family: ranking. Not for: few categories (under about 8): a plain `bar` is clearer and expected. Instead: few categories, amounts from zero: `bar`. Evidence: medium. Reads well up to one series and about 40 categories. Native in vega-lite, matplotlib, observable-plot. Approximate in plotly, chartjs, echarts, pptx, quickchart, xlsx, plantuml.
 
-## [Dot plot](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/dot-plot.md)
+## [Dot plot](https://github.com/m4bwav/chartwright/blob/master/kb/charts/dot-plot.md)
 
 What is each category's value, and how do a few values per category compare, when the baseline need not be zero? Excels at: precise position reading on a common scale, the most accurate encoding (Cleveland and McGill 1984), with the least ink. The picture: an average score per school subject as one dot on a shared scale.
 
@@ -45,7 +45,7 @@ python scripts/cw.py render --target vega-lite --in dot-plot.vl.json --out dot-p
 
 **Notes.** Family: magnitude. Not for: a general audience that expects amounts: bars from zero communicate "how much" more directly; a dot plot reads as "where". Instead: amount from zero, few categories: `bar`. Evidence: high. Reads well up to about 4 series and about 40 categories. Native in vega-lite, plotly, matplotlib, observable-plot. Approximate in chartjs, echarts, plantuml.
 
-## [Grouped bar chart](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/grouped-bar.md)
+## [Grouped bar chart](https://github.com/m4bwav/chartwright/blob/master/kb/charts/grouped-bar.md)
 
 How do two or three series compare within each category? Excels at: within-group comparison of two adjacent bars, which is fast and accurate (Franconeri et al. 2021). The picture: sales of three products in four regions, the products side by side inside each region.
 
@@ -60,7 +60,7 @@ python scripts/cw.py render --target vega-lite --in grouped-bar.vl.json --out gr
 
 **Notes.** Family: magnitude. Not for: more than three series: the eye cannot track which bar is which across groups; facet into `small-multiples` or draw a `dot-plot` with one row per category. Instead: two endpoints per category, gap is the message: `dumbbell`. Evidence: high. Reads well up to about 3 series and about 10 categories. Native in vega-lite, plotly, chartjs, matplotlib, echarts, pptx, quickchart, xlsx, gsheets, observable-plot, plantuml. Approximate in mermaid.
 
-## [Radar chart](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/radar.md)
+## [Radar chart](https://github.com/m4bwav/chartwright/blob/master/kb/charts/radar.md)
 
 What is the profile of one or a few entities across five to ten variables on comparable scales? Excels at: a memorable silhouette for a single entity's profile; recognition rather than measurement. The picture: two phones scored from 0 to 10 on six features, as two polygons.
 
@@ -70,13 +70,13 @@ What is the profile of one or a few entities across five to ten variables on com
 python scripts/cw.py render --target matplotlib --in examples/gallery/src/radar.py --out radar.png
 ```
 
-The source is [examples/gallery/src/radar.py](https://github.com/m4bwav/chartwright/blob/chart-gallery/examples/gallery/src/radar.py), written by hand: `cw.py build` has no Vega-Lite recipe for this chart.
+The source is [examples/gallery/src/radar.py](https://github.com/m4bwav/chartwright/blob/master/examples/gallery/src/radar.py), written by hand: `cw.py build` has no Vega-Lite recipe for this chart.
 
 **Formula.** Axis k of n points at the angle `theta_k = 2 * pi * k / n`, and a value `v_k` sits at radius `r_k = v_k / v_max`. The enclosed area `(1 / 2) * sin(2 * pi / n) * sum_k r_k * r_(k+1)` depends on the order of the axes, so compare the spokes, not the areas.
 
 **Notes.** Family: magnitude. Not for: more than three entities: overlapping polygons hide each other; use `parallel-coordinates`, a `heatmap`, or `small-multiples` of bars. Instead: precise comparison across variables: `bar` per entity or a `dot-plot` with one row per variable and a marker per entity. Evidence: low. Reads well up to about 3 series and about 10 categories. Native in mermaid, plotly, chartjs, matplotlib, echarts, pptx, quickchart, xlsx. Approximate in vega-lite.
 
-## [Radial bar chart](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/radial-bar.md)
+## [Radial bar chart](https://github.com/m4bwav/chartwright/blob/master/kb/charts/radial-bar.md)
 
 How do many categories compare in size, drawn around a circle for compactness or cyclical order? Excels at: fitting many bars into a small square and showing periodicity; nothing else. The picture: average rainfall for each month as twelve bars around a circle.
 
@@ -86,13 +86,13 @@ How do many categories compare in size, drawn around a circle for compactness or
 python scripts/cw.py render --target matplotlib --in examples/gallery/src/radial-bar.py --out radial-bar.png
 ```
 
-The source is [examples/gallery/src/radial-bar.py](https://github.com/m4bwav/chartwright/blob/chart-gallery/examples/gallery/src/radial-bar.py), written by hand: `cw.py build` has no Vega-Lite recipe for this chart.
+The source is [examples/gallery/src/radial-bar.py](https://github.com/m4bwav/chartwright/blob/master/examples/gallery/src/radial-bar.py), written by hand: `cw.py build` has no Vega-Lite recipe for this chart.
 
 **Formula.** Category k of n sits at the angle `theta_k = 2 * pi * k / n` and its bar runs outward from an inner radius `r_0` to `r_0 + c * v_k`. Outer bars are wider for the same value, so the lengths are not on a common baseline.
 
 **Notes.** Family: magnitude. Not for: any task where the reader compares values: outer bars look longer than inner bars of the same value (arc length grows with radius), and radial length is read worse than aligned length; use a `bar`. Instead: precise comparison: `bar` (horizontal, sorted) or `lollipop`. Evidence: low. Reads well up to one series and about 40 categories. Native in plotly, matplotlib, echarts. Approximate in vega-lite, chartjs.
 
-## [Parallel coordinates](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/parallel-coordinates.md)
+## [Parallel coordinates](https://github.com/m4bwav/chartwright/blob/master/kb/charts/parallel-coordinates.md)
 
 How do many entities compare across many quantitative dimensions, and which dimensions move together? Excels at: revealing correlation between adjacent axes (parallel lines mean positive correlation, crossing lines mean negative) and spotting outliers across many variables. The picture: eight laptops across five measures, one line per laptop and one highlighted.
 
@@ -102,13 +102,13 @@ How do many entities compare across many quantitative dimensions, and which dime
 python scripts/cw.py render --target matplotlib --in examples/gallery/src/parallel-coordinates.py --out parallel-coordinates.png
 ```
 
-The source is [examples/gallery/src/parallel-coordinates.py](https://github.com/m4bwav/chartwright/blob/chart-gallery/examples/gallery/src/parallel-coordinates.py), written by hand: `cw.py build` has no Vega-Lite recipe for this chart.
+The source is [examples/gallery/src/parallel-coordinates.py](https://github.com/m4bwav/chartwright/blob/master/examples/gallery/src/parallel-coordinates.py), written by hand: `cw.py build` has no Vega-Lite recipe for this chart.
 
 **Formula.** Each axis j is rescaled on its own: `u_ij = (x_ij - min_j) / (max_j - min_j)`. Item i is the polyline through `(j, u_ij)`, so lines that cross between two axes mean the two measures move in opposite directions.
 
 **Notes.** Family: magnitude. Not for: a static chart for a general audience: the tangle of lines has no obvious reading; pick the finding and draw it as a `scatter` or `bar`. Instead: pairwise correlations: `splom` or `correlogram`. Evidence: medium. Reads well up to about 12 categories. Native in plotly, matplotlib, echarts. Approximate in vega-lite, observable-plot.
 
-## [Pictogram](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/pictogram.md)
+## [Pictogram](https://github.com/m4bwav/chartwright/blob/master/kb/charts/pictogram.md)
 
 How many units are there, shown as repeated icons a general audience can count? Excels at: making a number concrete and countable; the "one icon equals N" rule stated once. The picture: households with each kind of pet out of every 100, one circle for every five households.
 
@@ -118,13 +118,13 @@ How many units are there, shown as repeated icons a general audience can count? 
 python scripts/cw.py render --target matplotlib --in examples/gallery/src/pictogram.py --out pictogram.png
 ```
 
-The source is [examples/gallery/src/pictogram.py](https://github.com/m4bwav/chartwright/blob/chart-gallery/examples/gallery/src/pictogram.py), written by hand: `cw.py build` has no Vega-Lite recipe for this chart.
+The source is [examples/gallery/src/pictogram.py](https://github.com/m4bwav/chartwright/blob/master/examples/gallery/src/pictogram.py), written by hand: `cw.py build` has no Vega-Lite recipe for this chart.
 
 **Formula.** With a unit of `u`, a value `v` is shown as `v / u` icons (here `u = 5`), with a part icon for the remainder. The reader counts icons: `value = icons * u`.
 
 **Notes.** Family: magnitude. Not for: non-integer or large-range values: partial icons (FT: "do not slice off an arm") and thousands of icons both fail; use a `bar`. Instead: part of a whole as a 10 by 10 grid: `waffle`. Evidence: medium. Reads well up to one series and about 6 categories. Native in matplotlib, echarts. Approximate in vega-lite, plotly, observable-plot.
 
-## [Word cloud](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/word-cloud.md)
+## [Word cloud](https://github.com/m4bwav/chartwright/blob/master/kb/charts/word-cloud.md)
 
 Which words or terms appear most often in a body of text? Excels at: engagement and recall (Bateman et al. 2010 on embellishment), not at conveying quantities. The picture: the 30 most common words in a set of cafe reviews, larger for more mentions.
 
@@ -134,7 +134,7 @@ Which words or terms appear most often in a body of text? Excels at: engagement 
 python scripts/cw.py render --target matplotlib --in examples/gallery/src/word-cloud.py --out word-cloud.png
 ```
 
-The source is [examples/gallery/src/word-cloud.py](https://github.com/m4bwav/chartwright/blob/chart-gallery/examples/gallery/src/word-cloud.py), written by hand: `cw.py build` has no Vega-Lite recipe for this chart.
+The source is [examples/gallery/src/word-cloud.py](https://github.com/m4bwav/chartwright/blob/master/examples/gallery/src/word-cloud.py), written by hand: `cw.py build` has no Vega-Lite recipe for this chart.
 
 **Formula.** Font size follows the square root of the count, `size_i = s_min + (s_max - s_min) * sqrt(c_i / c_max)`, so that a word's area roughly follows its count. Each word is then placed at the first free spot along a spiral; position and colour mean nothing.
 

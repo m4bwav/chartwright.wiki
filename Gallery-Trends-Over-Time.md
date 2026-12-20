@@ -1,6 +1,6 @@
-Trends over time: lines, areas, steps and their compact forms for a value that changes with time. One part of the [Gallery](Gallery); the others are in the sidebar. Each command runs from the root of a clone of the repository with `vl-convert-python` or `matplotlib` installed ([Install Python](Install-Python#optional-the-renderer-packages)). All the data is invented. Until the `chart-gallery` branch is merged, clone that branch: `git clone --branch chart-gallery https://github.com/m4bwav/chartwright`.
+Trends over time: lines, areas, steps and their compact forms for a value that changes with time. One part of the [Gallery](Gallery); the others are in the sidebar. Each command runs from the root of a clone of the repository with `vl-convert-python` or `matplotlib` installed ([Install Python](Install-Python#optional-the-renderer-packages)). All the data is invented.
 
-## [Line chart](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/line.md)
+## [Line chart](https://github.com/m4bwav/chartwright/blob/master/kb/charts/line.md)
 
 How does a value change over time, and how do a few series compare as they change? Excels at: showing slope and shape at a glance; the eye reads slope and crossing points quickly (Franconeri et al. 2021). The picture: monthly site visits for 2026, one point per month, with the y axis starting near the lowest value.
 
@@ -15,7 +15,7 @@ python scripts/cw.py render --target vega-lite --in line.vl.json --out line.png 
 
 **Notes.** Family: change-over-time. Not for: categories with no order (products, countries): a line implies continuity that does not exist; use a bar or dot plot. Instead: few periods, discrete totals: `column` (bar over time). Evidence: high. Reads well up to about 5 series. Native in mermaid, vega-lite, plotly, chartjs, matplotlib, terminal, echarts, pptx, quickchart, xlsx, gsheets, observable-plot, plantuml. Note 2026-09-18: prefer end labels over a legend when there are three series or fewer.
 
-## [Area chart](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/area.md)
+## [Area chart](https://github.com/m4bwav/chartwright/blob/master/kb/charts/area.md)
 
 How does the volume of one measure change over time? Excels at: giving weight to a single trend; the filled shape reads as "amount" where a bare line reads as "level". The picture: a running total of members by month, filled down to zero.
 
@@ -30,7 +30,7 @@ python scripts/cw.py render --target vega-lite --in area.vl.json --out area.png 
 
 **Notes.** Family: change-over-time. Not for: several series: overlapping fills occlude each other and stacked fills change the reading (see `stacked-area`); for 2 or more independent series use `line`. Instead: level rather than volume, or more than one series: `line`. Evidence: medium. Reads well up to one series. Native in vega-lite, plotly, chartjs, matplotlib, terminal, echarts, pptx, quickchart, xlsx, gsheets, observable-plot, plantuml.
 
-## [Column chart](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/column.md)
+## [Column chart](https://github.com/m4bwav/chartwright/blob/master/kb/charts/column.md)
 
 How much was there in each period, and how do the totals compare period to period? Excels at: comparing totals across a handful of periods; the eye reads length from a shared baseline more accurately than any encoding except position (Cleveland and McGill 1984). The picture: orders for eight quarters as vertical bars in time order.
 
@@ -45,7 +45,7 @@ python scripts/cw.py render --target vega-lite --in column.vl.json --out column.
 
 **Notes.** Family: change-over-time. Not for: many periods (dozens of days, hundreds of points): the columns become a picket fence; use `line` or `area`. Instead: many periods or a trend message: `line`. Evidence: high. Reads well up to about 3 series and about 12 categories. Native in mermaid, vega-lite, plotly, chartjs, matplotlib, terminal, echarts, pptx, quickchart, xlsx, gsheets, observable-plot, plantuml.
 
-## [Step chart](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/step.md)
+## [Step chart](https://github.com/m4bwav/chartwright/blob/master/kb/charts/step.md)
 
 When did a level change, and what was it in between? Excels at: honesty about what happened between observations; the flat tread says "nothing changed here". The picture: an interest rate that holds its level until the next decision.
 
@@ -60,7 +60,7 @@ python scripts/cw.py render --target vega-lite --in step.vl.json --out step.png 
 
 **Notes.** Family: change-over-time. Not for: continuously varying measurements sampled regularly (temperature, traffic): the treads suggest false constancy; use `line`. Instead: continuous change: `line`. Evidence: high. Reads well up to about 4 series. Native in vega-lite, plotly, chartjs, matplotlib, terminal, echarts, quickchart, gsheets, observable-plot. Approximate in mermaid, pptx, xlsx, plantuml.
 
-## [Stacked area chart](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/stacked-area.md)
+## [Stacked area chart](https://github.com/m4bwav/chartwright/blob/master/kb/charts/stacked-area.md)
 
 How does a total change over time, and how do its parts contribute? Excels at: showing the total's shape and one baseline component accurately at the same time. The picture: monthly visits split into three channels stacked on one another.
 
@@ -75,7 +75,7 @@ python scripts/cw.py render --target vega-lite --in stacked-area.vl.json --out s
 
 **Notes.** Family: change-over-time. Not for: more than about 4 parts: middle layers become unreadable ribbons (Financial Times: "seeing change in components can be very difficult"). Instead: component shapes matter: `small-multiples` of `line` or `area`, one per part. Evidence: medium. Reads well up to about 4 series. Native in vega-lite, plotly, chartjs, matplotlib, echarts, pptx, xlsx, gsheets, observable-plot, plantuml.
 
-## [Streamgraph](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/streamgraph.md)
+## [Streamgraph](https://github.com/m4bwav/chartwright/blob/master/kb/charts/streamgraph.md)
 
 How do many components ebb and flow over time, as an overall picture rather than exact values? Excels at: a memorable overview of many changing volumes in one picture. The picture: weekly listening hours for five music genres over a year, stacked around a wandering centre line.
 
@@ -85,13 +85,13 @@ How do many components ebb and flow over time, as an overall picture rather than
 python scripts/cw.py render --target matplotlib --in examples/gallery/src/streamgraph.py --out streamgraph.png
 ```
 
-The source is [examples/gallery/src/streamgraph.py](https://github.com/m4bwav/chartwright/blob/chart-gallery/examples/gallery/src/streamgraph.py), written by hand: `cw.py build` has no Vega-Lite recipe for this chart.
+The source is [examples/gallery/src/streamgraph.py](https://github.com/m4bwav/chartwright/blob/master/examples/gallery/src/streamgraph.py), written by hand: `cw.py build` has no Vega-Lite recipe for this chart.
 
 **Formula.** The layers are stacked as in a stacked area, but the baseline moves: `g_0(t) = -(1 / (n + 1)) * sum_i (n - i + 1) * y_i(t)` (the wiggle baseline of Byron and Wattenberg 2008), which keeps the slopes of the layers small. Thickness is the value; position is not.
 
 **Notes.** Family: change-over-time. Not for: any question that needs a value or a comparison between two components: no baseline means no reliable reading of thickness. Instead: total plus a few parts, read accurately: `stacked-area`. Evidence: low. Reads well up to about 20 series. Native in matplotlib, observable-plot. Approximate in vega-lite, plotly, echarts.
 
-## [Range band chart](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/range-band.md)
+## [Range band chart](https://github.com/m4bwav/chartwright/blob/master/kb/charts/range-band.md)
 
 What envelope, range or uncertainty surrounds a value as it changes over time? Excels at: keeping uncertainty attached to the line so that a forecast is never read as a fact. The picture: a monthly central value with a shaded band from a low bound to a high bound.
 
@@ -106,7 +106,7 @@ python scripts/cw.py render --target vega-lite --in range-band.vl.json --out ran
 
 **Notes.** Family: change-over-time. Not for: bands so wide that they cover the whole chart: the message is "we do not know"; say that in words or show the distribution differently. Instead: uncertainty at discrete points rather than along time: `error-bars`, or quantile dot plots when the audience can learn them. Evidence: medium. Reads well up to about 3 series. Native in vega-lite, plotly, chartjs, matplotlib, observable-plot. Approximate in echarts, pptx, xlsx, plantuml.
 
-## [Small multiples](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/small-multiples.md)
+## [Small multiples](https://github.com/m4bwav/chartwright/blob/master/kb/charts/small-multiples.md)
 
 How does the same pattern differ across many categories, each shown in its own small panel? Excels at: turning slow cross-series comparison into fast parallel shape recognition; the reader scans the grid like a table. The picture: the same three channels, one small line chart each, side by side.
 
@@ -121,7 +121,7 @@ python scripts/cw.py render --target vega-lite --in small-multiples.vl.json --ou
 
 **Notes.** Family: change-over-time. Not for: few series (2 to 4) that must be compared at the same x: overlay them on one `line` chart. Instead: few series compared at the same x: `line` (overlay). Evidence: medium. Reads well up to about 30 series and about 30 categories. Native in vega-lite, plotly, matplotlib, observable-plot. Approximate in mermaid, chartjs, terminal, echarts.
 
-## [Sparkline](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/sparkline.md)
+## [Sparkline](https://github.com/m4bwav/chartwright/blob/master/kb/charts/sparkline.md)
 
 What is the recent shape of a trend, at a glance, next to the number it belongs to? Excels at: shape without ceremony; no axes, no legend, no title, the height of the surrounding text (Tufte 2006). The picture: thirty days of one measure as a word-sized line with a dot and a label on the last value.
 
@@ -131,13 +131,13 @@ What is the recent shape of a trend, at a glance, next to the number it belongs 
 python scripts/cw.py render --target vega-lite --in examples/gallery/src/sparkline.vl.json --out sparkline.png --scale 1.2
 ```
 
-The source is [examples/gallery/src/sparkline.vl.json](https://github.com/m4bwav/chartwright/blob/chart-gallery/examples/gallery/src/sparkline.vl.json), written by hand: `cw.py build` has no Vega-Lite recipe for this chart.
+The source is [examples/gallery/src/sparkline.vl.json](https://github.com/m4bwav/chartwright/blob/master/examples/gallery/src/sparkline.vl.json), written by hand: `cw.py build` has no Vega-Lite recipe for this chart.
 
 **Formula.** The points `(t_i, y_i)` are drawn with the y axis fitted to `[min(y), max(y)]` and no axes, ticks or grid. The reader takes the shape and the last value `y_n`, nothing else.
 
 **Notes.** Family: change-over-time. Not for: reading values or comparing two points: no axis means no numbers; add the first and last value as text or use a `line`. Instead: a single chart with axes: `line`. Evidence: low. Reads well up to one series. Native in vega-lite, plotly, chartjs, matplotlib, terminal, observable-plot, plantuml. Approximate in echarts, pptx, quickchart, gsheets. Note 2026-12-20: Vega-Lite recipe corrected while building the gallery: axis null per channel, since config axis null left the axes drawn.
 
-## [Horizon chart](https://github.com/m4bwav/chartwright/blob/chart-gallery/kb/charts/horizon.md)
+## [Horizon chart](https://github.com/m4bwav/chartwright/blob/master/kb/charts/horizon.md)
 
 How do dozens of series change over time when each can only have a few pixels of height? Excels at: preserving the resolution of a full-height area chart in a fraction of the space (Heer, Kong and Agrawala 2009). The picture: six rooms' temperature differences from normal over 120 hours, each folded into a thin strip.
 
@@ -147,7 +147,7 @@ How do dozens of series change over time when each can only have a few pixels of
 python scripts/cw.py render --target matplotlib --in examples/gallery/src/horizon.py --out horizon.png
 ```
 
-The source is [examples/gallery/src/horizon.py](https://github.com/m4bwav/chartwright/blob/chart-gallery/examples/gallery/src/horizon.py), written by hand: `cw.py build` has no Vega-Lite recipe for this chart.
+The source is [examples/gallery/src/horizon.py](https://github.com/m4bwav/chartwright/blob/master/examples/gallery/src/horizon.py), written by hand: `cw.py build` has no Vega-Lite recipe for this chart.
 
 **Formula.** With band height `h`, band b shows `clip(|y| - b * h, 0, h)` for `b = 0, 1, 2`, drawn on top of one another in darker shades, with blue for `y > 0` and red for `y < 0`. A strip one third as tall keeps the same vertical resolution.
 

@@ -6,6 +6,7 @@ Dates are the tag dates up to 0.8.4 and the changelog's dates from 0.8.5 on. The
 
 | Version | Date | What changed for users |
 |---|---|---|
+| 1.7.1 | 2026-12-20 | The [Gallery](Gallery): an example for every chart type under `examples/gallery/` and `dev/build_gallery.py` to draw them. `build` takes the slug `dot-plot`. Three Vega-Lite recipes corrected (sparkline, density, error bars). |
 | 1.7.0 | 2026-12-20 | `build --log-y` for a log y axis that names itself, and `--partial-from` to dash an unfinished last period. |
 | 1.6.0 | 2026-12-05 | The skill's check step limits callouts to two per panel, placed so they do not collide. |
 | 1.5.1 | 2026-11-29 | A `directory/` copy of the skills and knowledge base for the Claude plugin directory. Nothing changes for other installs. |
@@ -31,7 +32,7 @@ Dates are the tag dates up to 0.8.4 and the changelog's dates from 0.8.5 on. The
 | 0.1.1 | 2026-09-18 | `--agg`; the chooser matches chart names as whole words. No Release page. |
 | 0.1.0 | 2026-09-18 | First version: both skills, the knowledge base, five targets and `cw.py`. No Release page. |
 
-The 0.1.0 changelog entry is dated 2026-09-17, the day the work started; its tag is from the 18th. The 0.8.4 changelog entry says 2026-10-04, the date in UTC; the tag and commit are from the evening of 2026-10-03 in US Central time. For the same reason a Release page from 0.8.5 on can show the day after the date here. Every version from 0.8.5 to 1.7.0 has a tag and a Release page. The gallery, the `dot-plot` slug in the Vega-Lite builder and three corrected recipes are 1.7.1 in the changelog on the `chart-gallery` branch, with no tag yet.
+The 0.1.0 changelog entry is dated 2026-09-17, the day the work started; its tag is from the 18th. The 0.8.4 changelog entry says 2026-10-04, the date in UTC; the tag and commit are from the evening of 2026-10-03 in US Central time. For the same reason a Release page from 0.8.5 on can show the day after the date here. Every version from 0.8.5 to 1.7.0 has a tag and a Release page. 1.7.1 is on `master` with no tag or Release page yet.
 
 ## Updating
 
