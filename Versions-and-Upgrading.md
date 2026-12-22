@@ -6,6 +6,9 @@ Dates are the tag dates up to 0.8.4 and the changelog's dates from 0.8.5 on. The
 
 | Version | Date | What changed for users |
 |---|---|---|
+| 1.8.0 | 2026-12-22 | [Tables](Commands#tables) for Markdown, HTML and the terminal, and a [lint with a fix](Commands#markdown-files) for the tables of Markdown files. Small multiples rank their panels by value and wrap after three. New warnings for panels with scales of their own, panels from A to Z, and maps in a series with different classes. |
+| 1.7.3 | 2026-12-21 | The Mermaid renderer that `npx` runs is pinned to 12.2.0. |
+| 1.7.2 | 2026-12-21 | Plotly pages load plotly.js 4.3.1, which has two security fixes. |
 | 1.7.1 | 2026-12-20 | The [Gallery](Gallery): an example for every chart type under `examples/gallery/` and `dev/build_gallery.py` to draw them. `build` takes the slug `dot-plot`. Three Vega-Lite recipes corrected (sparkline, density, error bars). |
 | 1.7.0 | 2026-12-20 | `build --log-y` for a log y axis that names itself, and `--partial-from` to dash an unfinished last period. |
 | 1.6.0 | 2026-12-05 | The skill's check step limits callouts to two per panel, placed so they do not collide. |

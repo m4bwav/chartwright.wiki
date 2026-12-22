@@ -20,7 +20,7 @@ python scripts/cw.py [--strict] [--json] COMMAND [options]
 | `new-chart SLUG` | Writes a chart file to fill in. |
 | `new-target SLUG` | Writes a target file to fill in. |
 | `note SLUG "text"` | Appends a dated note to a chart or target file. |
-| `lint SPEC ...` | Checks Vega-Lite specs for charts that misstate their data, with style warnings. |
+| `lint FILE ...` | Checks Vega-Lite specs for charts that misstate their data, with style warnings, and the tables of Markdown files. |
 | `tested SLUG` | Records a platform test for a target. |
 | `doctor` | Reports which renderers this machine has. |
 | `targets` | Lists the render targets with their test status. |
@@ -255,7 +255,7 @@ $ python scripts/cw.py list | wc -l
 | `--forecast-from X` | Vega-Lite line and step charts: the x value where a forecast starts. The line is dashed from there, with an actual and forecast key. |
 | `--partial-from X` | Vega-Lite line and step charts: the x value where an unfinished period starts. It is dashed, with a complete and partial key. |
 | `--log-y` | Vega-Lite line, step and scatter charts: a log y axis, named as one in the axis title. |
-| `--flag F ...` | `namedSeries` (Mermaid 11.16+ series names), `showData` (Mermaid pie values), `dataByUrl` (Vega-Lite reads the CSV by its file name instead of holding the values), `container` (Vega-Lite fills the width of its container instead of 600 pixels). |
+| `--flag F ...` | `namedSeries` (Mermaid 11.16+ series names), `showData` (Mermaid pie values), `dataByUrl` (Vega-Lite reads the CSV by its file name instead of holding the values), `container` (Vega-Lite fills the width of its container instead of 600 pixels), `total` and `keepOrder` ([tables](#tables)). |
 
 To standard output:
 
@@ -324,6 +324,30 @@ wrote dot.vl.json (509 chars)
 
 A command for every chart type, with the picture it makes, is in the [Gallery](Gallery).
 
+### Tables
+
+Since 1.8.0 `--chart table` writes a table for `--target markdown`, `html` or `terminal`. Give several measures as `--y cost,wait`, or spread one measure over a second column with `--series`. These two ran on 2026-12-22 with 1.8.0. `sites.csv` holds a `site`, a `year`, a `cost` and a `wait` such as `12 ms`:
+
+```console
+$ python scripts/cw.py build --chart table --target markdown --data sites.csv --x site --y cost --series year --flag total
+| site | 2025 | 2026 | Total |
+|---|---:|---:|---:|
+| Quito | 98,200.25 | 91,000.00 | 189,200.25 |
+| Oslo | 1,284.50 | 1,310.00 | 2,594.50 |
+| Lima | – | 640.00 | 640.00 |
+| **Total** | **99,484.75** | **92,950.00** | **192,434.75** |
+$ python scripts/cw.py build --chart table --target terminal --data sites.csv --x site --y cost,wait --agg mean --title "Cost and wait, average of the years" 2>/dev/null
+Cost and wait, average of the years
+
+site         cost  wait (ms)
+────────────────────────────
+Quito  94,600.125      290.0
+Oslo    1,297.250       10.5
+Lima      640.000        7.0
+```
+
+Numbers stand right with one count of decimals, and a repeated unit moves into the header. Codes and years stay text. Rows and columns are ranked by value unless their labels have an order of their own, such as years; `--flag keepOrder` leaves the file's order. `--flag total` adds sums, but never of rates or averages. `--decimals N` sets the decimals, `--source` writes a line below the table, and `--html` makes a page of the `html` target.
+
 ## render
 
 ```sh
@@ -377,6 +401,7 @@ vega-lite renders svg, png, pdf, html
 
 ```sh
 python scripts/cw.py lint SPEC.vl.json [SPEC ...] [--dashboard]
+python scripts/cw.py lint NOTES.md [--fix]
 ```
 
 `lint` reads Vega-Lite specs, the ones `build` writes or your own, and reports two levels. A `fail` means the chart misstates the data: bars or areas that do not start at zero (`lie-factor`), dates on an axis that spaces them evenly (`uneven-time`), or a size scale that squares the value (`area-scale`). A `warn` is a style rule or a threshold from a book, such as unsorted bars, a legend for one series, a rainbow colour scale, a log axis that is not named as one, or no source line in the image. Without `--strict` the exit code is 0 either way; with it, a `fail` exits 1 and a `warn` does not.
@@ -392,7 +417,7 @@ $ echo $?
 0
 $ python scripts/cw.py lint truncated.vl.json
 fail: lie-factor: bar lengths on 'sales' do not start at zero: lie factor 4.33 (keep 0.95-1.05; set scale.zero true)
-warn: small-data: 3 numbers: a sorted table may read better unless the question is a trend or shape (reader-set threshold)
+warn: small-data: 3 numbers: a sorted table may read better (cw.py build --chart table) unless the question is a trend or shape (reader-set threshold)
 warn: source-in-image: no source line in the image: add 'Source: X, year' as subtitle or footer (cw.py build --source), since charts are shared without their page (Engebretsen and Kennedy 2020 ch. 11)
 $ echo $?
 0
@@ -404,6 +429,28 @@ lint: no findings
 ```
 
 Several specs are checked together, which adds checks across them: one colour meaning two things, one thing in two colours, and mixed chart types. `--dashboard` does the same for the panels of one concatenated spec. Neither was run with a failing case for this page.
+
+### Markdown files
+
+Since 1.8.0 `lint` also reads the tables of a Markdown file. It names number columns that are not right-aligned, mixed decimals, mixed units, and rows whose last cells GitHub drops. A pipe inside backticks still ends a cell, so the first row below shows two of its three cells on the page. `--fix` right-aligns the number columns and puts the missing backslash before such a pipe; every other byte stays.
+
+```console
+$ cat options.md
+# Options
+
+| option | default ms | note |
+|---|---|---|
+| `--mode fast|safe` | 12.5 | two values |
+| `--wait` | 300 | |
+| `--grace` | 7.25 | |
+$ python scripts/cw.py lint options.md
+options.md:5: fail: lost-cells: 4 cells for 3 columns, so GitHub drops 'two values': write a pipe inside a cell as \|, in backticks too (cw.py lint --fix does those)
+$ python scripts/cw.py lint options.md --fix
+options.md: number columns right-aligned: 1, rows repaired: 1
+lint: no findings
+```
+
+Use `--fix` for pages GitHub renders. A Jekyll site needs no escape inside backticks and would show the backslash.
 
 ## Authoring commands
 
