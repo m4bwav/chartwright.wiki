@@ -2,10 +2,11 @@ chartwright's version is the `version` in `.claude-plugin/plugin.json`. Each ver
 
 ## Every version
 
-Dates are the tag dates up to 0.8.4 and the changelog's dates from 0.8.5 on. The changelog lists no change that breaks an earlier command line.
+Dates are the tag dates up to 0.8.4 and the changelog's dates from 0.8.5 on. No version breaks an earlier command line. 1.9.0 changes two exit codes: `render` and `build --out` exit 1 instead of 0 when they wrote no file.
 
 | Version | Date | What changed for users |
 |---|---|---|
+| 1.9.0 | 2026-12-22 | `build` was checked on files with known answers in every target, and many charts did not show the data: repeated categories were dropped or added up, values from a million up broke Mermaid, months ran from A to Z in Vega-Lite, and more ([the list](https://github.com/m4bwav/chartwright/blob/master/CHANGELOG.md)). Build charts from such files again. `render` no longer deletes an `.mmd` file of yours, and it exits 1 when it made no file; so does `build --out`. New warning `label-order`. |
 | 1.8.0 | 2026-12-22 | [Tables](Commands#tables) for Markdown, HTML and the terminal, and a [lint with a fix](Commands#markdown-files) for the tables of Markdown files. Small multiples rank their panels by value and wrap after three. New warnings for panels with scales of their own, panels from A to Z, and maps in a series with different classes. |
 | 1.7.3 | 2026-12-21 | The Mermaid renderer that `npx` runs is pinned to 12.2.0. |
 | 1.7.2 | 2026-12-21 | Plotly pages load plotly.js 4.3.1, which has two security fixes. |

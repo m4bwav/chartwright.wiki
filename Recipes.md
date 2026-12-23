@@ -17,6 +17,7 @@ $ cat report.md
 
 Sales rose in the South.
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2a7ddf,#d55e00,#009e73,#cc79a7,#f31659"}}}}%%
 xychart-beta
     title "South leads on sales"
     x-axis ["North", "South", "East"]
@@ -33,9 +34,9 @@ The `pptx` target writes a python-pptx script, and `render` runs it. The chart i
 
 ```console
 $ python scripts/cw.py build --chart column --target pptx --data sales.csv --x region --y sales --series product --out chart.py --png deck.pptx
-wrote chart.py (993 chars)
+wrote chart.py (1011 chars)
 $ python scripts/cw.py render --target pptx --in chart.py --out deck.pptx
-wrote deck.pptx (34597 bytes)
+wrote deck.pptx (34739 bytes)
 ```
 
 The size changes by a few bytes from run to run, because the file is a zip with timestamps. The deck was not opened in PowerPoint.
@@ -70,9 +71,9 @@ Keep `dumbbell.vl.json` beside the PNG, so the chart can be rebuilt when the num
 
 ```console
 $ python scripts/cw.py build --chart grouped-bar --target xlsx --data sales.csv --x region --y sales --series product --out chart.py --png book.xlsx
-wrote chart.py (747 chars)
+wrote chart.py (1097 chars)
 $ python scripts/cw.py render --target xlsx --in chart.py --out book.xlsx
-wrote book.xlsx (6598 bytes)
+wrote book.xlsx (6665 bytes)
 ```
 
 As with PowerPoint, the size varies by a byte or two, and the workbook was not opened in Excel.
@@ -111,7 +112,7 @@ Values that grow by a steady multiple, here from 150 thousand to 11.5 million a 
 
 ```console
 $ python scripts/cw.py build --chart line --target vega-lite --data works.csv --x year --y works --title "Works doubled every year; 2026 is not over" --source "Library catalogue, October 2026" --log-y --partial-from 2026 --out works.vl.json
-wrote works.vl.json (1533 chars)
+wrote works.vl.json (1596 chars)
 $ python scripts/cw.py lint works.vl.json
 lint: no findings
 $ python scripts/cw.py render --target vega-lite --in works.vl.json --out works.svg > /dev/null
@@ -161,7 +162,7 @@ $ python scripts/cw.py render --target matplotlib --in examples/gallery/src/chor
 wrote chord.png (70492 bytes)
 ```
 
-The matplotlib scripts write `<name>.png` into the folder `--out` names, so give `--out` the same file name. With `--out` in another folder, give `--in` as a full path: the script runs from the output folder, and a relative `--in` is not found there.
+The matplotlib scripts write `<name>.png` into the folder `--out` names, so give `--out` the same file name. The script runs in the output folder; `--in` may be a relative path (since 1.9.0).
 
 ## Use the top pick in a script
 
@@ -186,7 +187,7 @@ done
 
 ```console
 $ sh loop.sh
-wrote bar.mermaid.txt (147 chars)
+wrote bar.mermaid.txt (256 chars)
 wrote bar.terminal.txt (142 chars)
 wrote bar.quickchart.txt (481 chars)
 $ cat bar.terminal.txt

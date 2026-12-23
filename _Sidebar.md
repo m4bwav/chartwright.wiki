@@ -10,6 +10,7 @@ Using it
 - [How charts are picked and built](How-Charts-Are-Picked-And-Built)
 - [Render targets](Render-Targets)
 - [Commands](Commands)
+- [Command list](Command-List)
 - [Recipes](Recipes)
 - [Gallery](Gallery)
   - [Trends over time](Gallery-Trends-Over-Time)

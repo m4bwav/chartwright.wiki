@@ -167,21 +167,24 @@ Because the note goes to standard error, redirecting standard output into a file
 
 **Mermaid bars start at zero.** Mermaid's `xychart` scales its axis to the data and so can cut off the bottom of a bar. For bar and column charts with no negative values, `build` writes the axis from 0 to a round number at or above the largest value (225 gives 250, 130 gives 150). Line charts keep Mermaid's own scaling.
 
-**Several series in Mermaid.** `xychart-beta` has no legend, so `build` names the series in order in a comment. Mermaid 11.16 and later can name each series, which `--flag namedSeries` turns on. It is off by default to suit hosts on older Mermaid versions. With `--series product`:
+**Several series in Mermaid.** `build` gives every series its name and a colour that can be seen on a white and on a dark page. Mermaid draws the names as a legend from 11.17 on; older versions read them and draw none. Bars of several series are drawn over each other, not side by side, and a note says so. With `--series product`, first plain, then with `--flag namedSeries`, which writes the newer header `xychart`:
 
 ````console
 $ python scripts/cw.py build --chart grouped-bar --target mermaid --data sales.csv --x region --y sales --series product
+note: Mermaid draws the bars of several series over each other: use --target vega-lite for bars side by side
 ```mermaid
-%% xychart has no legend: series in order are A, B
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2a7ddf,#d55e00,#009e73,#cc79a7,#f31659"}}}}%%
 xychart-beta
     title "sales by region"
     x-axis ["North", "South", "East"]
     y-axis "sales" 0 --> 150
-    bar [120, 95, 60]
-    bar [80, 130, 70]
+    bar "A" [120, 95, 60]
+    bar "B" [80, 130, 70]
 ```
 $ python scripts/cw.py build --chart grouped-bar --target mermaid --data sales.csv --x region --y sales --series product --flag namedSeries
+note: Mermaid draws the bars of several series over each other: use --target vega-lite for bars side by side
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2a7ddf,#d55e00,#009e73,#cc79a7,#f31659"}}}}%%
 xychart
     title "sales by region"
     x-axis ["North", "South", "East"]
@@ -211,8 +214,8 @@ xychart
 
 ## Rendering: `render`
 
-`render` turns what `build` wrote into the final file. For Vega-Lite it calls `vl-convert` in the same process. For Mermaid it runs `mmdc`, or `npx` with the pinned Mermaid CLI, on the block it pulls out of a Markdown file, and deletes the `.mmd` it made for that. The matplotlib, PowerPoint, Excel and Word scripts run under the same Python, in the output file's folder. The name the script writes (`--png` at build time) therefore lands there. For the web targets it wraps the spec in a page. It prints `wrote <file> (<n> bytes)` when the file exists afterwards, and otherwise a message.
+`render` turns what `build` wrote into the final file. For Vega-Lite it calls `vl-convert` in the same process. For Mermaid it runs `mmdc`, or `npx` with the pinned Mermaid CLI, on the block it pulls out of a Markdown file. That block goes into a temporary folder, so no file of yours is touched (up to 1.8.0 an `.mmd` with the name of the source was overwritten and deleted). The matplotlib, PowerPoint, Excel and Word scripts run under the same Python, in the output file's folder. The name the script writes (`--png` at build time) therefore lands there. For the web targets it wraps the spec in a page. It prints `wrote <file> (<n> bytes)` when it wrote the file, and otherwise the reason, with exit code 1.
 
 ## Failing soft
 
-Every command prints problems as a line of text and exits 0, so an agent can read the message and carry on. With `--strict` the same problems exit 1. `--strict` and `--json` can go before or after the command name. Only argument errors caught by argparse (a missing required option, an unknown command) always exit 2. The messages are listed on [Commands](Commands#messages-and-exit-codes).
+Every command prints problems as a line of text and exits 0, so an agent can read the message and carry on. `render` and `build --out` exit 1 when they wrote no file, because the next step would need it. With `--strict` the same problems exit 1. `--strict` and `--json` can go before or after the command name. Only argument errors caught by argparse (a missing required option, an unknown command) always exit 2. The messages are listed on [Commands](Commands#messages-and-exit-codes).

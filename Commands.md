@@ -27,7 +27,7 @@ python scripts/cw.py [--strict] [--json] COMMAND [options]
 
 | Global option | What it does |
 |---|---|
-| `--strict` | Exit 1 when a command reports a problem. Without it, problems are printed and the exit code is 0. |
+| `--strict` | Exit 1 when a command reports a problem. Without it, problems are printed and the exit code is 0, except when a command that was asked for a file wrote none ([exit codes](#messages-and-exit-codes)). |
 | `--json` | JSON output from `list` and `pick`. (`data` and `doctor` always print JSON.) |
 | `-h`, `--help` | Help for the script, or for a command after its name. |
 
@@ -210,7 +210,7 @@ pie showData
     "Tablet" : 8
 ```
 
-`cw.py build --chart pie --target mermaid --data traffic.csv --x device --y visits`. Slices draw in input order, so sort the data descending first; `showData` prints values; colours come from the theme only.
+`cw.py build --chart pie --target mermaid --data traffic.csv --x device --y visits`. Slices draw in input order, so sort the data descending first; `showData` prints values (`--flag showData`); one line per name, since a second slice with the same name is dropped (the builder adds such rows up); the title takes no quotes; colours come from the theme only.
 ````
 
 A slug that is neither a chart nor a target:
@@ -241,21 +241,21 @@ $ python scripts/cw.py list | wc -l
 |---|---|
 | `--chart SLUG` | The chart type. Required. |
 | `--target T` | One of the 16 targets on [Render targets](Render-Targets). Required. |
-| `--data FILE` | The CSV. Required. |
-| `--x COL`, `--y COL` | The columns for the two axes. Required. |
-| `--series COL` | A column that splits the rows into series. |
+| `--data FILE` | The CSV. Required. `--in` is the same option (since 1.9.0). |
+| `--x COL`, `--y COL` | The columns for the two axes. Required, except that a histogram needs only `--x`. |
+| `--series COL` | A column that splits the rows into series. In some charts it has another role: the target of a sankey, the row of a heatmap, the size of a bubble, the label of a quadrant. |
 | `--y2 COL` | A second number column: a bullet's target, a range band's upper bound, a dumbbell's second end. |
 | `--title T` | The chart title. The default is `<y> by <x>`. |
 | `--out FILE` | Write to a file instead of standard output. |
-| `--png FILE` | For `matplotlib`, `pptx`, `xlsx` and `docx`: the file the generated script will write. |
+| `--png FILE` | For `matplotlib`, `pptx`, `xlsx` and `docx`: the file the generated script will write. For other targets it does nothing and a note says so: draw the file with `render`. |
 | `--html` | Wrap a web spec in a standalone page (vega-lite, plotly, chartjs, echarts, observable-plot). |
-| `--agg sum\|mean\|none` | How repeated x values within a series combine. The default is `sum`. |
+| `--agg sum\|mean\|none` | How repeated x values within a series combine. The default is `sum`. Charts that draw every row (scatter, bubble, box plot, histogram, strip, beeswarm, connected scatter) keep the rows as they are. |
 | `--source "X, year"` | Vega-Lite and docx: a `Source: X, year` line under the title, inside the image. |
 | `--highlight-latest` | Vega-Lite line and step charts: a dot and a label on the newest point only. |
 | `--forecast-from X` | Vega-Lite line and step charts: the x value where a forecast starts. The line is dashed from there, with an actual and forecast key. |
 | `--partial-from X` | Vega-Lite line and step charts: the x value where an unfinished period starts. It is dashed, with a complete and partial key. |
 | `--log-y` | Vega-Lite line, step and scatter charts: a log y axis, named as one in the axis title. |
-| `--flag F ...` | `namedSeries` (Mermaid 11.16+ series names), `showData` (Mermaid pie values), `dataByUrl` (Vega-Lite reads the CSV by its file name instead of holding the values), `container` (Vega-Lite fills the width of its container instead of 600 pixels), `total` and `keepOrder` ([tables](#tables)). |
+| `--flag F ...` | `namedSeries` (Mermaid: the header `xychart` and a name even for a single series), `showData` (Mermaid: the values on pies and bars), `dataByUrl` (Vega-Lite reads the CSV by its file name instead of holding the values), `container` (Vega-Lite fills the width of its container instead of 600 pixels), `total` and `keepOrder` ([tables](#tables)). |
 
 To standard output:
 
@@ -268,7 +268,7 @@ To a file, then rendered:
 
 ```console
 $ python scripts/cw.py build --chart grouped-bar --target vega-lite --data sales.csv --x region --y sales --series product --out chart.vl.json
-wrote chart.vl.json (885 chars)
+wrote chart.vl.json (907 chars)
 $ python scripts/cw.py render --target vega-lite --in chart.vl.json --out chart.svg
 wrote chart.svg (9909 bytes)
 $ python scripts/cw.py render --target vega-lite --in chart.vl.json --out chart.png
@@ -279,7 +279,7 @@ As a page that loads Vega from a CDN:
 
 ```console
 $ python scripts/cw.py build --chart grouped-bar --target vega-lite --data sales.csv --x region --y sales --series product --html --out chart.html
-wrote chart.html (1357 chars)
+wrote chart.html (1379 chars)
 $ head -c 300 chart.html
 <!doctype html><html><head><meta charset="utf-8"><title>sales by region</title>
 <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
@@ -300,14 +300,14 @@ wrote forecast.vl.json (1367 chars)
 $ python scripts/cw.py lint forecast.vl.json
 lint: no findings
 $ python scripts/cw.py build --chart bar --target mermaid --data prices.csv --x date --y price --source "Shop ledger, 2026" | grep "^note"
-note: --source, --forecast-from and --highlight-latest apply to vega-lite and docx; add them by hand for other targets
+note: --source left out: only vega-lite and docx know it; add by hand for other targets
 ```
 
 A log axis and an unfinished last year, from a `works.csv` with a `year` and a `works` column:
 
 ```console
 $ python scripts/cw.py build --chart line --target vega-lite --data works.csv --x year --y works --title "Works doubled every year; 2026 is not over" --source "Library catalogue, October 2026" --log-y --partial-from 2026 --out works.vl.json
-wrote works.vl.json (1533 chars)
+wrote works.vl.json (1596 chars)
 $ python scripts/cw.py lint works.vl.json
 lint: no findings
 $ python scripts/cw.py render --target vega-lite --in works.vl.json --out works.svg > /dev/null
@@ -390,7 +390,7 @@ $ python scripts/cw.py render --target vega-lite --in chart.vl.json --out chart.
 vl_convert missing: pip install vl-convert-python
 ```
 
-Both exit 0 unless `--strict`. A format Vega-Lite cannot write:
+Both exit 1, because no file was made (up to 1.8.0 the exit code was 0). A format Vega-Lite cannot write:
 
 ```console
 $ python scripts/cw.py render --target vega-lite --in chart.vl.json --out chart.gif
@@ -404,7 +404,7 @@ python scripts/cw.py lint SPEC.vl.json [SPEC ...] [--dashboard]
 python scripts/cw.py lint NOTES.md [--fix]
 ```
 
-`lint` reads Vega-Lite specs, the ones `build` writes or your own, and reports two levels. A `fail` means the chart misstates the data: bars or areas that do not start at zero (`lie-factor`), dates on an axis that spaces them evenly (`uneven-time`), or a size scale that squares the value (`area-scale`). A `warn` is a style rule or a threshold from a book, such as unsorted bars, a legend for one series, a rainbow colour scale, a log axis that is not named as one, or no source line in the image. Without `--strict` the exit code is 0 either way; with it, a `fail` exits 1 and a `warn` does not.
+`lint` reads Vega-Lite specs, the ones `build` writes or your own, and reports two levels. A `fail` means the chart misstates the data: bars or areas that do not start at zero (`lie-factor`), dates with uneven steps on an axis that spaces them evenly (`uneven-time`), or a size scale that squares the value (`area-scale`). A `warn` is a style rule or a threshold from a book, such as unsorted bars, a legend for one series, a rainbow colour scale, a log axis that is not named as one, labels with an order of their own that would be drawn from A to Z (`label-order`), or no source line in the image. Without `--strict` the exit code is 0 either way; with it, a `fail` exits 1 and a `warn` does not.
 
 Here `truncated.vl.json` is a three-bar chart of the regional sales with its y axis set to run from 100 to 240:
 
@@ -519,8 +519,8 @@ $ echo $?
 
 | Code | When |
 |---|---|
-| 0 | Success, and also any problem the command reports, unless `--strict`. |
-| 1 | With `--strict`: a problem, such as a missing file or column, an unknown slug or target, a failed render, or validate findings. |
+| 0 | Success, and also a problem the command reports, unless `--strict`. |
+| 1 | `render`, or `build` with `--out`, wrote no file (since 1.9.0, with or without `--strict`). With `--strict`: any problem, such as a missing file or column, an unknown slug or target, a failed render, or validate findings. |
 | 2 | An argument error from argparse: no command, an unknown command, a missing required option, a bad choice. Always, with or without `--strict`. |
 
 Common messages, as printed:

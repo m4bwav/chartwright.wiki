@@ -4,22 +4,22 @@ A target is the form a chart takes: a Mermaid block, a web page, a picture, an o
 
 ```console
 $ python scripts/cw.py targets
-chartjs          web       tested x1  Web, canvas (Chart.js)  [none]
+chartjs          web       tested x2  Web, canvas (Chart.js)  [none]
 d2               markdown  untested   D2 diagram (node-and-edge only)  [d2]
 docx             office    tested x1  Word document (PNG via python-docx)  [python]
 echarts          web       tested x1  Web, interactive (Apache ECharts)  [none]
 gdocs            office    tested x1  Google Docs (images via HTML import or Drive upload)  [none]
 gsheets          office    untested   Google Sheets native chart (Sheets API EmbeddedChart)  [none]
 matplotlib       image     tested x1  Static image via Python (matplotlib and friends)  [python]
-mermaid          markdown  tested x1  Markdown (Mermaid)  [mmdc]
-observable-plot  web       untested   Observable Plot (web, SVG marks)  [browser]
-plantuml         markdown  untested   PlantUML chart (@startchart)  [plantuml]
-plotly           web       tested x1  Web, interactive (Plotly)  [none]
-pptx             office    tested x1  PowerPoint native chart (python-pptx)  [python]
+mermaid          markdown  tested x2  Markdown (Mermaid)  [mmdc]
+observable-plot  web       tested x1  Observable Plot (web, SVG marks)  [browser]
+plantuml         markdown  tested x1  PlantUML chart (@startchart)  [plantuml]
+plotly           web       tested x3  Web, interactive (Plotly)  [none]
+pptx             office    tested x2  PowerPoint native chart (python-pptx)  [python]
 quickchart       image     tested x1  Chart as a URL image (QuickChart)  [none]
 terminal         terminal  tested x1  Terminal and plain chat (Unicode)  [none]
 vega-lite        web       tested x1  Web and static images (Vega-Lite)  [vl_convert]
-xlsx             office    tested x1  Excel native chart (openpyxl)  [python]
+xlsx             office    tested x2  Excel native chart (openpyxl)  [python]
 ```
 
 The last column is the renderer the target file names. What each target's `build` writes, and what `render` needs to finish it:
@@ -51,7 +51,7 @@ The last column is the renderer the target file names. What each target's `build
 
 | Target | Charts `build` writes |
 |---|---|
-| mermaid | line, multi-line, step, bar, column, area, grouped-bar (no legend), pie, donut, sankey, alluvial, quadrant, radar |
+| mermaid | line, multi-line, step, bar, column, area, grouped-bar (bars over each other), pie, donut, sankey, alluvial, quadrant, radar |
 | vega-lite | line, multi-line, step, bar, column, grouped-bar, stacked-bar, stacked-bar-100, area, stacked-area, scatter, bubble, heatmap, histogram, boxplot, pie, donut, strip, dot, lollipop, dumbbell, slope, waterfall, calendar-heatmap, diverging-bar, small-multiples, bullet, range-band, connected-scatter, bump |
 | echarts | line, multi-line, step, area, stacked-area, bar, column, grouped-bar, stacked-bar, stacked-bar-100, scatter, bubble, pie, donut, radar, funnel, sankey, alluvial, heatmap |
 | plotly | line, multi-line, step, area, stacked-area, scatter, bubble, bar, column, grouped-bar, stacked-bar, pie, donut, histogram, boxplot, heatmap, waterfall, dumbbell, bullet |
@@ -82,21 +82,25 @@ table                  table              What are the exact values, across seve
 
 ## Where each target has been tested
 
-chartwright was built and tested on one Windows PC. Each target file records where its build and render were proven, in a `tested:` list. In 1.7.0 every record is still from Windows on 2026-09-18:
+chartwright was built and tested on one Windows PC. Each target file records where its build and render were proven, in a `tested:` list. All records are from Windows, but the one for PlantUML, which was drawn by the Kroki service. On 2026-12-22 charts built from small files with known answers were drawn and compared with the data:
 
 | Target | Record |
 |---|---|
-| mermaid | build and render to SVG and PNG through `npx` mermaid-cli; blocks placed in a real README |
+| mermaid | 2026-12-22: 11 built charts and the 18 blocks of the knowledge base on Mermaid 11.13.0, 12.3.0 and 13.0.0 and on Obsidian's Pele 1.13.0, light and dark. 2026-09-18: SVG and PNG through `npx` mermaid-cli; blocks placed in a real README |
 | vega-lite | build and render to PNG and SVG through vl-convert 1.9; inspected |
 | matplotlib | script built and PNG rendered with matplotlib 3.11; inspected |
 | terminal | sparklines and block bars printed with UTF-8 forced |
 | quickchart | URL built; the live URL returned a PNG |
-| chartjs, echarts, plotly | JSON built and page written; page not opened in a browser |
-| pptx | rendered a 34 KB deck; not opened in PowerPoint |
-| xlsx | rendered a workbook; not opened in Excel |
+| plotly | 2026-12-22: 11 built charts on plotly.js 4.3.1 in headless Chrome, compared with the data |
+| chartjs | 2026-12-22: 15 built charts in headless Chrome, compared with the data |
+| observable-plot | 2026-12-22: 10 built charts on Plot 0.6 in headless Chrome, compared with the data |
+| plantuml | 2026-12-22: bar, line, area, scatter and stacked bars drawn by Kroki, compared with the data |
+| echarts | JSON built and page written; page not opened in a browser |
+| pptx | 2026-12-22: 9 built charts drawn with LibreOffice 26, compared with the data; not opened in PowerPoint |
+| xlsx | 2026-12-22: 9 built charts drawn with LibreOffice 26, compared with the data; not opened in Excel |
 | docx | rendered; the picture is in the file; not opened in Word |
 | gdocs | a Doc was created from HTML with QuickChart images through a Drive connector; not checked by eye |
-| gsheets, plantuml, d2, observable-plot | untested |
+| gsheets, d2 | untested |
 
 Untested means unproven, not broken. The `chartwright` skill tells you when a target is untested on your system and asks before it goes on. If it works for you, it can record the result with `cw.py tested` (see [Commands](Commands#authoring-commands)), and a pull request with that change helps the next person. Failures are recorded the same way.
 

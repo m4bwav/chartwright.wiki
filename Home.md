@@ -45,6 +45,7 @@ And a three-row `regions.csv` (North 200, South 225, East 130) into a Mermaid ba
 ````console
 $ python scripts/cw.py build --chart bar --target mermaid --data regions.csv --x region --y sales
 ```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#2a7ddf,#d55e00,#009e73,#cc79a7,#f31659"}}}}%%
 xychart-beta
     title "sales by region"
     x-axis ["North", "South", "East"]
@@ -62,6 +63,7 @@ With the skill installed you rarely type these yourself. You ask for "a bar char
 - [How charts are picked and built](How-Charts-Are-Picked-And-Built): how `pick` scores chart types, how `data` reads a CSV, and what `build` does with duplicates, titles and errors.
 - [Render targets](Render-Targets): the 16 targets, which charts each one builds, what each needs installed, and where each has been tested.
 - [Commands](Commands): every `cw.py` command and option, `lint` among them, exit codes and where each message goes.
+- [Command list](Command-List): every command of `cw.py` 1.9.0 with its options, from the tool's own help.
 - [Recipes](Recipes): a chart in a Markdown report, PowerPoint, Word, Excel, a web page, a PNG for slides, a source line and a forecast, a log axis, checking a chart with `lint`, scripting `pick`.
 - [Gallery](Gallery): all 83 chart types, each with a picture, what it is for, the command that made it, its formula and notes.
 - [Versions and upgrading](Versions-and-Upgrading): every release and how to update each kind of install.

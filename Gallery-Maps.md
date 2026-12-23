@@ -14,7 +14,7 @@ The source is [examples/gallery/src/choropleth.py](https://github.com/m4bwav/cha
 
 **Formula.** Each region is filled with `c(rate_r)`, where the rate is a ratio such as `count_r / population_r`, on a sequential colour ramp. Mapping raw counts instead would mostly show where people live.
 
-**Notes.** Family: spatial. Not for: totals or counts (population, sales, votes cast): large sparse regions win by area, the "land does not vote" problem (FT: "should always be rates rather than totals"). Use `bubble-map` for counts. Instead: counts and totals: `bubble-map` (proportional symbol). Evidence: medium. Reads well up to one series and about 7 categories. Native in vega-lite, plotly, matplotlib, echarts, observable-plot.
+**Notes.** Family: spatial. Not for: totals or counts (population, sales, votes cast): large sparse regions win by area, the "land does not vote" problem (FT: "should always be rates rather than totals"). Use `bubble-map` for counts. Instead: counts and totals: `bubble-map` (proportional symbol). Evidence: medium. Reads well up to one series and about 7 categories. Native in vega-lite, plotly, matplotlib, echarts, observable-plot. Note 2026-12-22: shared classes for map series. Recipes rendered with vl-convert 1.9.0 and geopandas 1.2.1.
 
 ## [Bubble map](https://github.com/m4bwav/chartwright/blob/master/kb/charts/bubble-map.md)
 

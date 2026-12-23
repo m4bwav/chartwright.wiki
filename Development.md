@@ -34,7 +34,7 @@ The unit tests:
 
 ```console
 $ python -m unittest discover -s tests 2>&1 | tail -3
-Ran 69 tests in 2.633s
+Ran 112 tests in 13.121s
 
 OK
 ```

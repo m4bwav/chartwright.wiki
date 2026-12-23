@@ -119,7 +119,7 @@ python scripts/cw.py render --target vega-lite --in small-multiples.vl.json --ou
 
 **Formula.** The rows are split by the panel field into `n` subsets, and each subset is drawn with the same encoding in its own panel, laid out in `ceil(n / columns)` rows. Shared axes make panels comparable; independent axes show each shape.
 
-**Notes.** Family: change-over-time. Not for: few series (2 to 4) that must be compared at the same x: overlay them on one `line` chart. Instead: few series compared at the same x: `line` (overlay). Evidence: medium. Reads well up to about 30 series and about 30 categories. Native in vega-lite, plotly, matplotlib, observable-plot. Approximate in mermaid, chartjs, terminal, echarts.
+**Notes.** Family: change-over-time. Not for: few series (2 to 4) that must be compared at the same x: overlay them on one `line` chart. Instead: few series compared at the same x: `line` (overlay). Evidence: medium. Reads well up to about 30 series and about 30 categories. Native in vega-lite, plotly, matplotlib, observable-plot. Approximate in mermaid, chartjs, terminal, echarts. Note 2026-12-22: builders rank panels by value and wrap after three (before, six panels rendered as one row, A to Z). Rendered with vl-convert 1.9.0 and Observable Plot 0.6 in Chrome.
 
 ## [Sparkline](https://github.com/m4bwav/chartwright/blob/master/kb/charts/sparkline.md)
 

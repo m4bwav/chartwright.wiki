@@ -10,7 +10,7 @@ No. With only Python you get Mermaid blocks, web specs and pages, QuickChart URL
 
 ## Why did a command print a problem and still exit 0?
 
-`cw.py` fails soft on purpose: an agent reads the message and decides what to do next. Add `--strict` to get exit 1 on a problem, as the tests and any script should. See [Commands](Commands#messages-and-exit-codes).
+`cw.py` fails soft on purpose: an agent reads the message and decides what to do next. The exceptions are `render` and `build --out`: when they wrote no file, the exit code is 1. Add `--strict` to get exit 1 on a problem, as the tests and any script should. See [Commands](Commands#messages-and-exit-codes).
 
 ## Why does `build` say "mermaid has no recipe" for a chart that exists?
 
@@ -42,7 +42,7 @@ Yes: that is what `chartwright-curate` is for. Ask it to add a chart, or run `cw
 
 ## Why does my Mermaid chart have no legend?
 
-Mermaid's `xychart-beta` has none, so `build` writes the series order in a comment. If your host runs Mermaid 11.16 or later, `--flag namedSeries` names each series. See [How charts are picked and built](How-Charts-Are-Picked-And-Built#building-build).
+Your host draws with a Mermaid older than 11.17, the first version whose `xychart` has a legend. `build` writes a name for every series; older versions read the names and draw no legend. GitHub draws one (Mermaid 12.3.0, read from its viewer on 2026-12-22). See [How charts are picked and built](How-Charts-Are-Picked-And-Built#building-build).
 
 ## Can it draw flowcharts or diagrams of my code?
 

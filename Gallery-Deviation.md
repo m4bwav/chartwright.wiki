@@ -13,7 +13,7 @@ python scripts/cw.py render --target vega-lite --in diverging-bar.vl.json --out 
 
 **Formula.** Bar i runs from the reference `r` to `v_i`, so its signed length is `d_i = v_i - r` (here `r = 0`). The side and the colour both carry the sign.
 
-**Notes.** Family: deviation. Not for: all values on one side of the reference: an ordinary `bar`. Instead: everything positive: `bar`. Evidence: high. Reads well up to one series and about 30 categories. Native in vega-lite, plotly, chartjs, matplotlib, observable-plot. Approximate in mermaid, echarts, pptx, quickchart, xlsx.
+**Notes.** Family: deviation. Not for: all values on one side of the reference: an ordinary `bar`. Instead: everything positive: `bar`. Evidence: high. Reads well up to one series and about 30 categories. Native in vega-lite, plotly, chartjs, matplotlib, observable-plot. Approximate in echarts, pptx, quickchart, xlsx. Note 2026-12-22: the Mermaid recipe is gone. It claimed that negative bars hang below the axis; drawn on five versions, they do so only from 13.0.0 on (chartwright R-20261222-2).
 
 ## [Diverging stacked bar chart](https://github.com/m4bwav/chartwright/blob/master/kb/charts/diverging-stacked-bar.md)
 

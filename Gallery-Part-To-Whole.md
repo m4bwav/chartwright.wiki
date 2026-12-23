@@ -28,7 +28,7 @@ python scripts/cw.py render --target vega-lite --in donut.vl.json --out donut.pn
 
 **Formula.** Arc angle `theta_i = 360 * v_i / sum(v)` degrees, the same as a pie. The hole of radius `r_inner` removes the centre, so the share is read from arc length `r * theta_i`.
 
-**Notes.** Family: part-to-whole. Not for: everything that rules out a pie: more than five slices, similar slices, several donuts side by side, change over time, parts that do not sum to a whole. Instead: no headline number needed: `pie` (identical accuracy). Evidence: medium. Reads well up to about 5 categories. Native in vega-lite, plotly, chartjs, matplotlib, echarts, pptx, quickchart, xlsx, gsheets. Approximate in mermaid.
+**Notes.** Family: part-to-whole. Not for: everything that rules out a pie: more than five slices, similar slices, several donuts side by side, change over time, parts that do not sum to a whole. Instead: no headline number needed: `pie` (identical accuracy). Evidence: medium. Reads well up to about 5 categories. Native in mermaid, vega-lite, plotly, chartjs, matplotlib, echarts, pptx, quickchart, xlsx, gsheets.
 
 ## [Stacked bar chart](https://github.com/m4bwav/chartwright/blob/master/kb/charts/stacked-bar.md)
 
